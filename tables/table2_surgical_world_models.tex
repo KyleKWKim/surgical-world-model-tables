@@ -1,0 +1,85 @@
+%% ---------------------------------------------------------------------
+%%  Table 2 — Surgical world models and video generators, by role
+%%  Columns are judgment axes; last column = reviewer verdict.
+%%  Role codes: (a) evaluation (b) data generation (c) RL environment
+%%  (d) reward (e) WAM (f) planning (g) runtime monitoring; "--" = no role on the map.
+%%  Evidence grade: RC real closed-loop; RO real open-loop; SQ simulator
+%%  quantitative; QD qualitative demonstration; OL open-loop video metric.
+%%  v0.4: group "learned in a physics simulator or on a bench" added
+%%  (GAS, GASv2, VSF, Shin 2019); final gap row narrowed.
+%% ---------------------------------------------------------------------
+\begin{landscape}
+\tablefont
+\setlength{\tabcolsep}{3.2pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{ThreePartTable}
+\begin{TableNotes}[flushleft]
+\tablefont
+\tablefont
+\item $^\dagger$ Augmentation for perception models, not for robot policies. $^\ddagger$ Endoscope navigation; outside the manipulation scope and listed for completeness. $^\S$ Evaluation of a general video model by surgeons; no policy is scored, so no role is assigned. $^\P$ Intended role stated by the authors; no policy has yet been scored in the model. Host-simulator evidence (SurRoL reset and reward for Surgical WAM) is not credited to the model; for the simulator-learned models the ratings refer to the learned model (imagined rollouts from replayed states, learned reward) and not to the simulator that supplied its training data.
+\item Abbreviations: CD-FVD, content-debiased FVD; DiT, diffusion transformer; ep., episodes; FPS, frames per second; FVD, Fr\'echet video distance; IDM, inverse-dynamics model; MMRV, mean maximum rank violation; RGB-D, colour and depth; SSIM, structural similarity index; ViT, vision transformer; VR, virtual reality; WM, world model.
+\end{TableNotes}
+\begin{longtable}{L{2.5cm} L{1.7cm} L{2.0cm} L{2.3cm} C{0.7cm} L{3.05cm} C{0.75cm} C{1.35cm} C{1.2cm} C{0.3cm}C{0.3cm}C{0.3cm}C{0.3cm}C{0.3cm}C{0.3cm} L{2.5cm}}
+\caption{\textbf{Surgical world models and controllable video generators, placed on the role map, \asof.} Conditioning signal, training data, demonstrated role (Figure~\ref{fig:rolemap}), evaluation with its conditions and sample size, evidence grade, closed-loop use, real-robot involvement, and ratings against requirements R1--R6 using the rubric in the notes to Table~\ref{tab:physics} (\yes{} met, \half{} partially met, \no{} not met). Evidence grades use the code set of Table~\ref{tab:physics} (RC real closed-loop; RO real-robot data without closed-loop deployment; SQ simulator quantitative; QD qualitative; OL open-loop video metric); the \emph{In-model loop} column records whether a policy or operator acts inside the model in closed loop, independently of the grade. Numbers are as reported in each source; the R-columns and the last column are our assessment. Inclusion: every system found that is conditioned on an action, trajectory, or other control signal, or that has been used in one of the seven roles; unconditioned generators are listed as context only. Publication status at the date of the check (\asof) follows the year: P, preprint; J, peer-reviewed journal, conference, or workshop; M, model card without a paper.}
+\label{tab:surgical-wm}\\
+\toprule
+System (year) & Backbone & Conditioning & Training data (scale) & Role & Evaluation (metric; conditions) & Grade & In-model loop & Real robot & R1 & R2 & R3 & R4 & R5 & R6 & Assessment \\
+\midrule
+\endfirsthead
+\multicolumn{16}{l}{\emph{Table \ref{tab:surgical-wm} (continued)}}\\[2pt]
+\toprule
+System (year) & Backbone & Conditioning & Training data (scale) & Role & Evaluation (metric; conditions) & Grade & In-model loop & Real robot & R1 & R2 & R3 & R4 & R5 & R6 & Assessment \\
+\midrule
+\endhead
+\midrule
+\multicolumn{16}{r}{\emph{continued on next page}}\\
+\endfoot
+\bottomrule
+\insertTableNotes
+\endlastfoot
+\multicolumn{16}{l}{\emph{Generators without an action}} \\
+Endora (2024; J) \citep{li2024endora}; SurGen (P) \citep{cho2024surgen}; Bora (P) \citep{sun2024bora}; MedSora (P) \citep{wang2024medsora} & video diffusion / DiT; Mamba & none / text & Cholec80-class clinical video (tens of h) & -- & FVD and image metrics & OL & \no & \no & \no & \half & \yes & \no & \no & \no & appearance priors only \\
+GenSurgery / GSViT (2024; P) \citep{schmidgall2024gsvit} & forward-predictive ViT & none & $\sim$680 h web surgical video & -- & next-frame prediction & OL & \no & \no & \no & \half & \yes & \no & \no & \no & largest pre-training corpus \\
+\midrule
+\multicolumn{16}{l}{\emph{Pseudo-action conditioning}} \\
+VISAGE (2024; J) \citep{yeganeh2024visage} & diffusion & action-triplet graph & CholecT50 & (b)$^\dagger$ & FVD; downstream recognition & OL & \no & \no & \no & \half & \yes & \no & \no & \no & semantic control \\
+SurgSora (2025; J) \citep{chen2025surgsora} & diffusion + flow & user trajectory $\to$ optical flow & clinical video & (b)$^\dagger$ & FVD 547 (CD-FVD, per SAW) & OL & \no & \no & \half & \half & \yes & \no & \no & \no & trajectory as pseudo-action \\
+HieraSurg (2025; J) \citep{biagini2025hierasurg} & two-stage diffusion & phase + triplet $\to$ panoptic seg. & CholecT50 & (b)$^\dagger$ & FVD; semantic consistency & OL & \no & \no & \no & \half & \yes & \no & \no & \no & hierarchical semantics \\
+SG2VID (2025; J) \citep{sivakumar2025sg2vid} & diffusion & scene graph & clinical video & (b)$^\dagger$ & phase-recognition gain from synthetic clips & OL & \no & \no & \no & \half & \yes & \no & \no & \no & augmentation shown for perception \\
+SurgWM (2025; J) \citep{koju2025surgwm} & Genie-style & latent action & SurgToolLoc, $\sim$206 h & -- & FVD; latent-action controllability & OL & \no & \no & \half & \half & \yes & \no & \no & \no & learned pseudo-action \\
+SurgTransfer (2026; P) \citep{koju2026surgtransfer} & Stable Video Diffusion + multi-step latent-action model & 32-D latent action & SurgToolLoc-2022 (24,695 clips); PitVis (25 videos) & -- & action transfer on SurgToolLoc: CD-FVD 141 vs.\ 342 for AdaWorld; 5 surgeons rated 40 videos & OL & \no & \no & \half & \half & \yes & \no & \no & \no & latent actions transfer across scenes; not mapped to robot commands \\
+Suturing WM (2025; P) \citep{turkcan2025suturingwm} & diffusion & text/phase & $\sim$2,000 clips & -- & qualitative & QD & \no & \no & \no & \no & \half & \no & \no & \no & small clip corpus \\
+SAW (2026; P) \citep{rapuri2026saw} & diffusion & 2-D tool-tip trajectory, affordance, text & 12,044 clips, $\sim$10.8 h & (b)$^\dagger$ & CD-FVD 199; rare-action F1 20.9$\to$43.1; Isaac Lab trajectory rendering & OL & \no & \no & \half & \half & \yes & \half & \no & \no & best controllable generator; hybrid-sim route \\
+SWoMo (2026; J) \citep{sivakumar2026swomo} & rule-based sim.\ + scene graph + diffusion & symbolic state & clinical video + rules & (b)$^\dagger$ & FVD; controllability & OL & \no & \no & \half & \half & \yes & \half & \half & \no & neuro-symbolic hybrid \\
+\midrule
+\multicolumn{16}{l}{\emph{Kinematics-conditioned prediction}} \\
+Cosmos-H-Surgical-Simulator (2026; P) \citep{nelson2026openh} & Cosmos-Predict & Open-H 44-D relative action (source frame not stated; Versius, 50\% of compute: console input), 9 embodiments & Open-H subset (32 datasets) & (a)$^\P$ & L1, SSIM open-loop on replayed actions; camera motion not evaluated; worse on tissue scenes & OL & \no & \no & \half & \half & \yes & \no & \no & \no & multi-embodiment; open-loop only \\
+SurgVista (2026; J) \citep{pan2026surgvista} & video diffusion & kinematics & suturing + tissue video & (a)$^\P$ & SurgWorld-Bench: instrument vs.\ tissue error; drift & OL & \no & \no & \half & \half & \yes & \no & \no & \no & first tissue-term metric \\
+SurgCast (2026; P) \citep{liu2026surgcast} & action $\to$ skeleton $\to$ video & commanded kinematics & SutureBot, SRT-H data & (a)$^\P$ & skeleton + video error & OL & \no & \no & \half & \half & \yes & \no & \no & \no & structured intermediate \\
+Cosmos3-H-Dreams (2026; M) \citep{nvidia2026cosmos3hdreams} & Cosmos~3, causal few-step student ($\sim$15B parameters) & 28-D action (per arm: translation, 6-D rotation, jaw, energy, thumbstick) & 64 clinical Versius cholecystectomy recordings ($\sim$526 min); camera-command windows excluded; initialized from Open-H & (a)$^\P$ & visual review of 120 held-out cases; no quantitative metric; 30 FPS at 832$\times$480; no policy scored & QD & \yes (interactive) & \no & \half & \half & \half & \half & \no & \no & clinical scenes in real time; reviewed by eye only \\
+EndoWAM; CrossScope (2026; P) \citep{lin2026endowam,liu2026crossscope} & video + action & endoscope motion & endoscopy video & (e)$^\ddagger$ & navigation metrics & OL & \no & \no & \half & \no & \yes & \no & \no & \no & navigation, out of scope \\
+\midrule
+\multicolumn{16}{l}{\emph{Evaluators (role a) and a zero-shot expert evaluation}} \\
+Cosmos-Surg-dVRK (2025; J) \citep{zbinden2025cosmossurg} & Cosmos-Predict2-2B & relative Cartesian action, 12$\to$12 frames & suture pad 3,036 ep.\ ($\sim$13 h); ex vivo gallbladder 16,506 ep.\ ($\sim$18 h) & (a) & Pearson 0.718 (human labels) / 0.756 (V-JEPA~2 classifier) vs.\ real dVRK Si, pooled over 4 suture-pad tasks; 6 checkpoints $\times$ 10 real rollouts per task; cholecystectomy: 7/9 real vs.\ 8/9 in model, no $r$; $\pi_0$, GR00T N1/N1.5, SRT-H; false-positive hallucinations & RO & \half & \yes (eval.) & \half & \half & \yes & \no & \half & \half & first kinematics-conditioned evaluator; monocular, no proprioceptive input \\
+SurgVeo (2025; P) \citep{chen2025surgveo} & Veo 3 (zero-shot) & text & -- & --$^\S$ & 4 surgeons; 4-level plausibility pyramid & QD & \no & \no & \no & \half & \yes & \no & \no & \no & expert-rated plausibility gap \\
+Cosmos-H-Dreams (2026; P) \citep{gamazotejero2026cosmoshdreams} & causal few-step distillation & kinematics; console / VR / policy & Open-H subset (as above) & (a) & 160 FPS; $r=0.696$, MMRV 0.23 over 6 checkpoints, 4 tasks (12 held-out ep.\ for video fidelity); per task ($\le$6 checkpoints each): pick $+0.67$, suture throw $+0.77$, handover $-0.39$, knot $-0.24$ & RO & \yes (interactive) & \yes (eval.) & \half & \half & \yes & \half & \half & \half & real-time; negative on fine overlapping structures; transfer = future work \\
+\midrule
+\multicolumn{16}{l}{\emph{Data generators (role b)}} \\
+Cosmos-H-Surgical / SurgWorld (2025; P) \citep{he2025cosmoshsurgical} & text-conditioned WM + IDM & text; pseudo-kinematics via IDM & WM: SATA 2,447 clips / 300k frames; IDM: 66 out-of-domain ep.\ + real demos & (b) & GR00T N1.5, $\pi_{0.5}$: 5--20 real + 56--560 synthetic $\to$ lower action error on 40 held-out real demos (needle pick-up, hand-over); no real-robot trials & RO & \no & offline & \half & \half & \yes & \half & \no & \no & only surgical WM shown to improve a policy (offline); open-loop augmentation \\
+\midrule
+\multicolumn{16}{l}{\emph{World--action models (role e)}} \\
+Surgical WAM (2026; P) \citep{bao2026surgicalwam} & Cosmos Policy & joint video--action denoising & Cosmos-H-Surgical init.\ + action-free video + 10k SurRoL demos & (e) & 4 SurRoL tasks 63.5$\to$77.8\% avg.; $\pi_{0.5}$ 22.3\%; JIGSAWS qualitative & SQ & \yes (in SurRoL) & \no & \half & \no & \half & \half & \no & \no & model acts; rigid host simulator; video discarded \\
+\midrule
+\multicolumn{16}{l}{\emph{Runtime monitors (role g)}} \\
+FoMo-FD (2026; P) \citep{huang2026fomofd} & flow-matching WM on frozen DINOv2 latents & robot action & successful teleoperated demonstrations (number not stated); 2 simulated and 2 dVRK tasks & (g) & 20 failure modes, 320 failed and 80 successful rollouts: 96.6\% detection at 1.3\% false alarms (wrist view); scored offline & RO & \no & \yes (offline) & \half & \half & \no & \no & \half & \no & monitor trained on successes alone; no online intervention \\
+\midrule
+\multicolumn{16}{l}{\emph{Models learned in a physics simulator or on a bench (roles c and f)}} \\
+GAS (2024; J) \citep{lin2024gas} & DreamerV2 (recurrent latent) & discrete Cartesian steps, rotation, gripper & SurRoL-based simulator, 1.8M steps; 64$\times$64 depth-and-mask images; no real data & (c) & dVRK, no fine-tuning: 75\% and 70\% on two phantoms ($n=40$ each); 69\% with unseen objects and gripper ($n=120$); human-judged & RC & \yes (policy training) & \yes (transfer) & \half & \no & \half & \half & \half & \half & policy trained in a learned model and transferred; rigid-body simulator data \\
+GASv2 (2025; P) \citep{lin2025gasv2} & DreamerV2 & nine discrete actions & SurRoL, 1.1M steps; depth and masks from one stereo endoscope pair; no real demonstrations & (c) & dVRK: 65\% on a multi-level phantom ($n=40$); ex vivo porcine stomach: needle 65\%, tissue 55\% ($n=20$ each) & RC & \yes (policy training) & \yes (transfer) & \half & \no & \half & \half & \half & \half & stereo endoscopy, ex vivo scenes; control at about 1~Hz \\
+VisuoSpatial Foresight (2020; J) \citep{hoque2020vsf} & SV2P video prediction & pick point and pull vector (4-D) & 7,003 simulated fabric episodes under random actions; 56$\times$56 RGB-D; no real data & (f) & dVRK fabric smoothing: final coverage 93\%, 87\%, 76\% on three tiers (5 episodes each); folding qualitative & RC & \yes (planning) & \yes & \half & \half & \half & \half & \no & \half & planning with simulator-learned image dynamics; fabric \\
+\citet{shin2019mpc} (J) & small feedforward network & robot control inputs & two teleoperated demonstrations, updated online; four tracked points & (f) & Raven~IV, latex sheet: three trials reached the error threshold (50 px$^2$) & RC & \yes (planning) & \yes & \half & \half & \no & \no & \no & \half & planning with bench-learned dynamics; tracked markers, no images \\
+\midrule
+\multicolumn{16}{l}{\emph{Role (c) with a world model learned from surgical recordings; role (d) as a training reward; role (f) with a model learned from surgical video: \gapclaim{no surgical publication found}}} \\
+\end{longtable}
+\end{ThreePartTable}
+\end{landscape}

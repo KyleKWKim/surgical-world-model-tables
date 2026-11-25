@@ -1,0 +1,422 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Simulation-grade surgical episode schema (Supplementary File S1)",
+  "description": "Machine-readable version of the episode schema of 'World Models as Training Simulators for Surgical Robots: A Review and a Data Roadmap' (Supplementary Table S4; Table 4 of the full-length version). Extends a state-action-transition-outcome episode with the Open-H-Embodiment action convention (Open-H-Embodiment Consortium et al., 2026). Field names follow the Open-H data contribution guide as read on 2026-11-25 (LeRobot dataset v3.0): `action`, `observation.state` and `observation.images.<view>` are the guide's core features, healthcare-specific channels use `observation.meta.<name>`, and `failure` / `recovery` are episode keys. `in_guide` is true where the guide defines the key and false where the key is proposed here. Per-frame features are stored at the dataset frame rate (LeRobot keeps one fps per dataset, in meta/info.json; `timestamp` = frame_index / fps); streams that need a higher rate are also stored at native rate in a sidecar file. Every channel may be absent, in which case `missing_reason` is REQUIRED. Tier codes: 1 = instrumented resettable phantom, 2 = ex vivo tissue with ground truth, 3 = in vivo animal, 4 = clinical teleoperation at scale. `measurable_at` lists tiers at which the channel can be measured directly; `proxy_at` lists tiers at which only a partial or proxy measurement exists.",
+  "version": "0.4 (2026-11-25)",
+  "missingness": {
+    "convention": "Each channel object carries `present` (bool); when false, `missing_reason` is one of the enumerated values and all value fields are omitted (never zero-filled).",
+    "missing_reason_enum": [
+      "not_instrumented",
+      "not_applicable_at_tier",
+      "sensor_failure",
+      "withheld_vendor",
+      "withheld_privacy",
+      "not_yet_linked"
+    ]
+  },
+  "channels": [
+    {
+      "channel": "context",
+      "field": "context.* (columns of meta/episodes); observation.meta.tool",
+      "content": "organ, pathology, inflammation grade, instrument type, energy device and settings, platform and software version",
+      "in_open_h_v3": "partial",
+      "measurable_at": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "proxy_at": [],
+      "precedent": "Open-H metadata; SAGES annotation framework (Meireles et al., 2021)",
+      "level": "episode",
+      "in_guide": {
+        "observation.meta.tool": true,
+        "context.*": false
+      },
+      "dtype_shape": "strings / categorical per episode; tool name per frame",
+      "units": "n/a",
+      "min_rate_hz": null,
+      "sync_tolerance_ms": null,
+      "storage": "episode metadata; per-frame tool"
+    },
+    {
+      "channel": "observation",
+      "field": "observation.images.<view>; observation.images.<view>_depth; observation.meta.<view>.intrinsics",
+      "content": "endoscope video with intrinsics, additional views, depth (stereo / ToF / structured light)",
+      "in_open_h_v3": "RGB all datasets; depth 24%",
+      "measurable_at": [
+        1,
+        2
+      ],
+      "proxy_at": [
+        3,
+        4
+      ],
+      "precedent": "DRENDS depth ground truth (Loza-Galindo et al., 2026); StereoMIS",
+      "level": "frame",
+      "in_guide": {
+        "observation.images.<view>": true,
+        "observation.meta.<view>.intrinsics": true,
+        "observation.images.<view>_depth": false
+      },
+      "dtype_shape": "video (H, W, 3) uint8; depth (H, W) float32; intrinsics fx, fy, cx, cy",
+      "units": "depth in metres; intrinsics in pixels",
+      "min_rate_hz": 30,
+      "sync_tolerance_ms": 10,
+      "storage": "per frame (videos/); >= 480p, stereo pair as two views"
+    },
+    {
+      "channel": "commanded_action",
+      "field": "action; observation.meta.console_input",
+      "content": "set-point pose, jaw, and camera command as sent to the patient side; surgeon console input (hand-controller pose and buttons) as a separate field",
+      "in_open_h_v3": "partial (clinical Versius subsets record console input only)",
+      "measurable_at": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "proxy_at": [],
+      "precedent": "Open-H-Embodiment action convention; Versius console fields in Open-H metadata",
+      "level": "frame",
+      "in_guide": {
+        "action": true,
+        "observation.meta.console_input": false
+      },
+      "dtype_shape": "float32 (D,): per arm position (3), rotation (6-D), jaw (1); camera command; console input as recorded",
+      "units": "metres, 6-D rotation (unitless), jaw in radians; reference frame stated in the dataset README",
+      "min_rate_hz": 30,
+      "sync_tolerance_ms": 10,
+      "storage": "per frame; controller-rate copy (>= 100 Hz recommended) in sidecar"
+    },
+    {
+      "channel": "teleoperation_mode_and_camera",
+      "field": "observation.meta.teleop_mode; observation.meta.motion_scale; observation.meta.endoscope_pose",
+      "content": "teleoperation mode (following, clutch, camera control), motion-scaling factors, endoscope pose and zoom",
+      "in_open_h_v3": "partial (clutch button and scaling flags in Versius; no endoscope pose)",
+      "measurable_at": [
+        1,
+        2,
+        3
+      ],
+      "proxy_at": [
+        4
+      ],
+      "precedent": "dVRK endoscope-arm kinematics; Versius metadata in Open-H",
+      "level": "frame",
+      "in_guide": {
+        "observation.meta.teleop_mode": false,
+        "observation.meta.motion_scale": false,
+        "observation.meta.endoscope_pose": false
+      },
+      "dtype_shape": "mode enum {following, clutch, camera_control}; scale float32; pose float32 (7,) x, y, z, qx, qy, qz, qw",
+      "units": "metres, quaternion; scale as ratio",
+      "min_rate_hz": 30,
+      "sync_tolerance_ms": 10,
+      "storage": "per frame"
+    },
+    {
+      "channel": "realized_action",
+      "field": "observation.tip_pose_tracked; observation.state",
+      "content": "instrument-tip pose tracked independently of the motors and of the predicted endoscopic frames (optical tracker outside the endoscopic view, in-instrument sensor, or electromagnetic tracking with metal distortion characterized); used as a verification label and to supervise a command-to-tip forward model, not as a policy input; encoder-derived joint and jaw state recorded as a separate, lower-grade channel",
+      "in_open_h_v3": "subset",
+      "measurable_at": [
+        1,
+        2
+      ],
+      "proxy_at": [
+        3,
+        4
+      ],
+      "precedent": "SurgSync set-point + measured state (Zhou et al., 2026); SRT relative actions (Kim et al., 2024)",
+      "level": "frame",
+      "in_guide": {
+        "observation.state": true,
+        "observation.tip_pose_tracked": false
+      },
+      "dtype_shape": "tip pose float32 (7,) per instrument; state float32 (J,) joint and jaw positions",
+      "units": "metres, quaternion; radians; tracker accuracy and calibration residual in the README",
+      "min_rate_hz": 60,
+      "sync_tolerance_ms": 10,
+      "storage": "per frame; native tracker rate in sidecar"
+    },
+    {
+      "channel": "force_contact",
+      "field": "observation.meta.force_torque; observation.meta.force_torque_peak; observation.meta.force_impulse; observation.meta.contact",
+      "content": "6-axis tip or trocar force/torque; contact events with instrument and tissue identity; stored as a separately time-stamped high-rate stream with a per-frame window, peak and impulse (not resampled to the video frame rate)",
+      "in_open_h_v3": "1 of 119 datasets (ultrasound)",
+      "measurable_at": [
+        1,
+        2
+      ],
+      "proxy_at": [
+        3
+      ],
+      "not_obtainable_at": [
+        4
+      ],
+      "precedent": "phantom on F/T sensor (Schuessler et al., 2024); da Vinci 5 force feedback telemetry (Kneuertz et al., 2025)",
+      "level": "frame",
+      "in_guide": {
+        "observation.meta.force_torque": true,
+        "observation.meta.force_torque_peak": false,
+        "observation.meta.force_impulse": false,
+        "observation.meta.contact": false
+      },
+      "dtype_shape": "float32 (6,) fx, fy, fz, tx, ty, tz (guide convention); peak (6,) and impulse (3,) over the frame window; contact events",
+      "units": "N and N m; impulse in N s; sensor identity and frame in the feature's info block",
+      "min_rate_hz": 100,
+      "recommended_rate_hz": 1000,
+      "sync_tolerance_ms": 5,
+      "storage": "per-frame sample, peak and impulse; native-rate stream in sidecar (never only resampled to the frame rate)"
+    },
+    {
+      "channel": "energy_telemetry",
+      "field": "observation.meta.energy",
+      "content": "mode, power setting, activation intervals, generator log; Tier 1 hydrogel is a thermal proxy; Tier 4 generator logs only if exported and synchronized (e.g. ISO/IEEE 11073 SDC)",
+      "in_open_h_v3": "no",
+      "measurable_at": [
+        2,
+        3
+      ],
+      "proxy_at": [
+        1,
+        4
+      ],
+      "precedent": "electrosurgery-compatible hydrogel phantom (Kilmer et al., 2025)",
+      "level": "frame",
+      "in_guide": {
+        "observation.meta.energy": false
+      },
+      "dtype_shape": "mode enum, power float32, active bool; activation intervals in sidecar",
+      "units": "W; intervals as host_stamp_ns",
+      "min_rate_hz": 30,
+      "sync_tolerance_ms": 20,
+      "storage": "per frame; generator log in sidecar"
+    },
+    {
+      "channel": "tissue_state",
+      "field": "observation.meta.tissue.surface; observation.meta.tissue.markers; context.material (meta/episodes)",
+      "content": "surface geometry, marker trajectories or deformation field, pre/post imaging (CT, ultrasound), calibrated material parameters",
+      "in_open_h_v3": "no",
+      "measurable_at": [
+        1,
+        2
+      ],
+      "proxy_at": [
+        3
+      ],
+      "not_obtainable_at": [
+        4
+      ],
+      "precedent": "GAUGE-style measurement tasks (Wang et al., 2026); phantom validation vs ex vivo (Schuessler et al., 2024)",
+      "level": "frame",
+      "in_guide": {
+        "observation.meta.tissue.surface": false,
+        "observation.meta.tissue.markers": false,
+        "context.material": false
+      },
+      "dtype_shape": "point cloud or mesh reference per frame; marker positions float32 (M, 3); material parameters per episode",
+      "units": "metres; material parameters with units and calibration protocol",
+      "min_rate_hz": 30,
+      "sync_tolerance_ms": 17,
+      "storage": "per frame where tracked; pre/post imaging referenced per episode"
+    },
+    {
+      "channel": "task_safety_signals",
+      "field": "instruction.text; observation.meta.phase; observation.meta.safety_event; task (meta/tasks.parquet)",
+      "content": "sub-task boundaries, gesture labels, safety-boundary violations, operator take-overs; operator identity never exported",
+      "in_open_h_v3": "procedural annotation ~205 h",
+      "measurable_at": [
+        1,
+        2,
+        3
+      ],
+      "proxy_at": [
+        4
+      ],
+      "precedent": "SAGES gesture taxonomy (Morais et al., 2026)",
+      "level": "frame",
+      "in_guide": {
+        "instruction.text": true,
+        "task": true,
+        "observation.meta.phase": false,
+        "observation.meta.safety_event": false
+      },
+      "dtype_shape": "string per frame; label ids per frame; event enum per frame",
+      "units": "n/a",
+      "min_rate_hz": 30,
+      "sync_tolerance_ms": 33,
+      "storage": "per frame; operator identity never exported"
+    },
+    {
+      "channel": "failure_recovery",
+      "field": "failure; recovery (episode keys); failure_cause; failure_deliberate",
+      "content": "deliberate and natural failures with cause; recovery segments",
+      "in_open_h_v3": "partial",
+      "measurable_at": [
+        1,
+        2
+      ],
+      "proxy_at": [
+        3,
+        4
+      ],
+      "precedent": "ImitateCholec recovery episodes (Hansen et al., 2026)",
+      "level": "episode",
+      "in_guide": {
+        "failure": true,
+        "recovery": true,
+        "failure_cause": false,
+        "failure_deliberate": false
+      },
+      "dtype_shape": "bool per episode; cause enum; deliberate bool; recovery interval as frame indices",
+      "units": "n/a",
+      "min_rate_hz": null,
+      "sync_tolerance_ms": null,
+      "storage": "episode metadata"
+    },
+    {
+      "channel": "outcome",
+      "field": "outcome.* (columns of meta/episodes)",
+      "content": "task success, tissue damage (thermography, histology), thermal spread, linked clinical outcome; clinical linkage performed inside the institution by an honest broker holding the re-identification key",
+      "in_open_h_v3": "no",
+      "measurable_at": [
+        1,
+        2,
+        3
+      ],
+      "proxy_at": [
+        4
+      ],
+      "precedent": "Surgical Data Factory outcome linkage (Oh et al., 2026)",
+      "level": "episode",
+      "in_guide": {
+        "outcome.*": false
+      },
+      "dtype_shape": "success bool or score; damage measurements with method; linkage key to delayed outcome record",
+      "units": "as measured (for example thermal spread in mm)",
+      "min_rate_hz": null,
+      "sync_tolerance_ms": null,
+      "storage": "episode metadata"
+    },
+    {
+      "channel": "provenance_uncertainty",
+      "field": "meta/info.json; dataset README (guide template, in meta/); <feature>.missing_reason",
+      "content": "institution, device version, calibration, sensor noise; explicit missingness with reason; quasi-identifier flags (institution, exact dates, device serial, rare pathology, operator) coarsened or withheld on export",
+      "in_open_h_v3": "partial",
+      "measurable_at": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "proxy_at": [],
+      "precedent": "Open-H conversion toolkit; LeRobot v3 / RLDS",
+      "level": "episode",
+      "in_guide": {
+        "meta/info.json": true,
+        "dataset README template": true,
+        "<feature>.missing_reason": false
+      },
+      "dtype_shape": "strings and calibration files; missing_reason enum per feature; synchronization method documented in the README as the guide requires",
+      "units": "n/a",
+      "min_rate_hz": null,
+      "sync_tolerance_ms": null,
+      "storage": "dataset and episode metadata"
+    }
+  ],
+  "tiers": {
+    "1": {
+      "name": "instrumented, resettable phantom bench",
+      "uniquely_supplies": [
+        "reset",
+        "counterfactual branches",
+        "calibrated mechanics",
+        "force and deformation ground truth"
+      ],
+      "precedents": [
+        "AMBF suturing phantom (Munawar et al., 2022)",
+        "SutureBot (Haworth et al., 2025)",
+        "DRENDS (Loza-Galindo et al., 2026)",
+        "Schuessler et al., 2024",
+        "Kilmer et al., 2025"
+      ]
+    },
+    "2": {
+      "name": "ex vivo tissue with ground truth",
+      "uniquely_supplies": [
+        "real tissue mechanics with measurement",
+        "failure tolerance",
+        "bleeding from errors when perfused by a pulsatile pump"
+      ],
+      "precedents": [
+        "ImitateCholec (Hansen et al., 2026)",
+        "Cosmos-Surg ex vivo set (Zbinden et al., 2025)",
+        "SurgSync (Zhou et al., 2026)",
+        "OR-X"
+      ]
+    },
+    "3": {
+      "name": "in vivo animal",
+      "uniquely_supplies": [
+        "bleeding",
+        "respiration",
+        "perfusion",
+        "living thermal response",
+        "scripted injury and haemostasis under animal-ethics approval (interventional data without a learning policy)"
+      ],
+      "precedents": [
+        "STAR in vivo anastomosis (Saeidi et al., 2022)",
+        "Long et al., 2025",
+        "rabbit appendectomy (Yee et al., 2026)"
+      ]
+    },
+    "4": {
+      "name": "clinical teleoperation at scale",
+      "uniquely_supplies": [
+        "appearance",
+        "procedure diversity",
+        "outcomes",
+        "vendor force telemetry (governance-dependent)"
+      ],
+      "precedents": [
+        "Open-H clinical subset (Open-H-Embodiment Consortium et al., 2026)",
+        "SAGES video framework (Eckhoff et al., 2023)"
+      ]
+    }
+  },
+  "planned_revisions": [
+    "Propose the keys with in_guide=false to the Open-H maintainers.",
+    "Revise rates and tolerances after a Tier 1 pilot.",
+    "Provide a validator (schema check + missingness audit) alongside the converter."
+  ],
+  "license": "CC-BY-4.0",
+  "never_exported": [
+    "direct patient identifiers",
+    "re-identification key",
+    "exact dates",
+    "operator identity"
+  ],
+  "conventions": {
+    "format": "LeRobot dataset v3.0 (meta/info.json, meta/stats.json, meta/tasks.parquet, meta/episodes/, data/, videos/)",
+    "guide": "Open-H Initiative v2 data contribution guide, https://github.com/open-h/open-h-embodiment (read 2026-11-25)",
+    "guide_minimums": {
+      "sampling_rate_hz": 20,
+      "image_resolution": "480p"
+    },
+    "clock": "one host clock for all streams; `observation.meta.host_stamp_ns` (Unix epoch, nanoseconds) per frame as in the guide",
+    "sidecar": {
+      "in_guide": false,
+      "path": "sensors/<channel>/chunk-XXX/file-XXX.parquet",
+      "columns": [
+        "episode_index",
+        "host_stamp_ns",
+        "<values>"
+      ],
+      "purpose": "native-rate streams (force/torque, contact, controller-rate kinematics, generator log) that one dataset fps cannot hold"
+    },
+    "rates_and_tolerances": "starting recommendations of this review's authors, to be revised after a Tier 1 pilot; not agreed with the guide's maintainers"
+  },
+  "sync_tolerance_note": "Tolerances are the largest acceptable offset from the video frame timestamp after synchronization. 10 ms is the multi-modal synchronization latency that the SurgSync recorder reports for a dVRK; the tissue tolerance is half a frame period at 30 Hz and the annotation tolerance one frame period."
+}
