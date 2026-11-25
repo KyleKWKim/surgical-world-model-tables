@@ -19,7 +19,7 @@ The article reviews physics-based surgical simulators, world models in general r
 
 ## Cut-off date and updates
 
-The inventory in the article is dated **November 2026**. Systems and datasets that appear after that date are added to the tables here and recorded in `CHANGELOG.md`; the requirements, the role map, and the gates of the article are the fixed criteria against which they are read. The files tagged `v1.0-submission` are the ones that accompany the submitted manuscript.
+The inventory in the article is dated **November 2026**. Systems and datasets that appear after that date are added to the tables here and recorded in `CHANGELOG.md`; the requirements, the role map, and the gates of the article are the fixed criteria against which they are read. The first commit of this repository (2026-11-25, `v1.0-submission` in `CHANGELOG.md`) holds the files that accompany the submitted manuscript.
 
 Corrections and additions are welcome through issues or pull requests. Please include a citable source for any number.
 
