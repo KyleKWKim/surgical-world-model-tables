@@ -2,7 +2,7 @@
 
 Companion material for the review article
 
-> Kim, K., Oh, N., and Jung, K.-H. *World Models as Training Simulators for Surgical Robots: A Review and a Data Roadmap.* Submitted to *Frontiers in Robotics and AI* (Biomedical Robotics).
+> Kim, K., Oh, N., and Jung, K.-H. *World models as training simulators for surgical robots: a review and a data roadmap.* Manuscript in preparation.
 
 The article reviews physics-based surgical simulators, world models in general robot learning, and surgical world models against six requirements for a training simulator, and proposes a roadmap to "simulation-grade" surgical data. This repository holds the parts of that work that are meant to be updated after publication.
 
@@ -27,7 +27,7 @@ The proposed episode schema, acquisition tiers, and hardware-in-the-loop cycle a
 | `figures/role_map.pdf`, `.png` | Role map of world models in robot learning (Figure 2 of the article) |
 | `figures/data_behind_surgical_world_models.pdf`, `.png` | The data behind surgical world models (Figure 3 of the article) |
 | `figures/simulation_grade_data.pdf` | Episode schema, acquisition tiers, and the hardware-in-the-loop cycle (Figure 4 of the article) |
-| `schema/episode_schema.json` | The simulation-grade episode schema (Supplementary File S1): field names, data types, units, minimum rates, and synchronization tolerances |
+| `schema/episode_schema.json` | The simulation-grade episode schema (Supplementary File S1): field names, data types, units, minimum rates, synchronization tolerances, and the value source of each feature |
 | `governance/table_S5_governance_checklist.md` | Supplementary Table S5: governance checklist |
 | `CHANGELOG.md` | Additions and corrections after the cut-off date, with their dates |
 

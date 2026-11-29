@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Simulation-grade surgical episode schema (Supplementary File S1)",
-  "description": "Machine-readable version of the episode schema of 'World Models as Training Simulators for Surgical Robots: A Review and a Data Roadmap' (Supplementary Table S4; Table 4 of the full-length version). Extends a state-action-transition-outcome episode with the Open-H-Embodiment action convention (Open-H-Embodiment Consortium et al., 2026). Field names follow the Open-H data contribution guide as read on 2026-11-25 (LeRobot dataset v3.0): `action`, `observation.state` and `observation.images.<view>` are the guide's core features, healthcare-specific channels use `observation.meta.<name>`, and `failure` / `recovery` are episode keys. `in_guide` is true where the guide defines the key and false where the key is proposed here. Per-frame features are stored at the dataset frame rate (LeRobot keeps one fps per dataset, in meta/info.json; `timestamp` = frame_index / fps); streams that need a higher rate are also stored at native rate in a sidecar file. Every channel may be absent, in which case `missing_reason` is REQUIRED. Tier codes: 1 = instrumented resettable phantom, 2 = ex vivo tissue with ground truth, 3 = in vivo animal, 4 = clinical teleoperation at scale. `measurable_at` lists tiers at which the channel can be measured directly; `proxy_at` lists tiers at which only a partial or proxy measurement exists.",
-  "version": "0.4 (2026-11-25)",
+  "description": "Machine-readable version of the episode schema of 'World Models as Training Simulators for Surgical Robots: A Review and a Data Roadmap' (Supplementary Table S4; Table 4 of the full-length version). Extends a state-action-transition-outcome episode with the Open-H-Embodiment action convention (Open-H-Embodiment Consortium et al., 2026). Field names follow the Open-H data contribution guide as read on 2026-11-25 (LeRobot dataset v3.0): `action`, `observation.state` and `observation.images.<view>` are the guide's core features, healthcare-specific channels use `observation.meta.<name>`, and `failure` / `recovery` are episode keys. `in_guide` is true where the guide defines the key and false where the key is proposed here. Per-frame features are stored at the dataset frame rate (LeRobot keeps one fps per dataset, in meta/info.json; `timestamp` = frame_index / fps); streams that need a higher rate are also stored at native rate in a sidecar file. Every channel may be absent, in which case `missing_reason` is REQUIRED. Tier codes: 1 = instrumented resettable phantom, 2 = ex vivo tissue with ground truth, 3 = in vivo animal, 4 = clinical recording at scale (robotic teleoperation and laparoscopy with instrument-mounted loggers). `measurable_at` lists tiers at which the channel can be measured directly; `proxy_at` lists tiers at which only a partial or proxy measurement exists. Every value carries a `value_source` (see `value_source`), so that measured, sensor-estimated and video-inferred labels are never mixed silently.",
+  "version": "0.5 (2026-11-30)",
   "missingness": {
     "convention": "Each channel object carries `present` (bool); when false, `missing_reason` is one of the enumerated values and all value fields are omitted (never zero-filled).",
     "missing_reason_enum": [
@@ -13,6 +13,22 @@
       "withheld_privacy",
       "not_yet_linked"
     ]
+  },
+  "value_source": {
+    "convention": "Each channel object carries `value_source`, one of the enumerated values, and `source_method`, a short free-text description of the instrument or algorithm (for example 'six-axis F/T sensor under specimen', 'handle-mounted F/T calibrated against bench sensor', 'monocular point tracking at pseudo-scale'). A channel may hold several streams with different sources; each stream is a separate feature with its own `value_source`. Verification (Gate 1) uses `measured` values only.",
+    "value_source_enum": [
+      "measured",
+      "sensor_estimated",
+      "video_inferred",
+      "simulated"
+    ],
+    "definitions": {
+      "measured": "recorded by an instrument whose calibration against a reference is documented in the README (bench force sensor, optical tracker, time-of-flight depth)",
+      "sensor_estimated": "derived from other sensors through a calibrated model (motor-current force estimate, encoder-derived tip pose, handle force mapped to the tip)",
+      "video_inferred": "inferred from the recorded video by a learned or geometric method (pose estimation, inverse-dynamics labels, point tracking, reconstruction); never used as the reference for a world model trained on the same video",
+      "simulated": "produced by a simulator or a world model"
+    },
+    "precedents": "video-inferred kinematics (SurgiPose, Chen et al., 2025; SurgVIL, Chen et al., 2026); video-inferred tissue motion (SurgTAP-3D, Guo et al., 2026); metric depth reference (DRENDS, Loza-Galindo et al., 2026)"
   },
   "channels": [
     {
@@ -68,7 +84,7 @@
     {
       "channel": "commanded_action",
       "field": "action; observation.meta.console_input",
-      "content": "set-point pose, jaw, and camera command as sent to the patient side; surgeon console input (hand-controller pose and buttons) as a separate field",
+      "content": "set-point pose, jaw, and camera command as sent to the patient side; surgeon console input (hand-controller pose and buttons) as a separate field; for handheld instrumented recordings, the instrument pose and jaw state from an instrument-mounted logger (see `embodiment`)",
       "in_open_h_v3": "partial (clinical Versius subsets record console input only)",
       "measurable_at": [
         1,
@@ -77,17 +93,27 @@
         4
       ],
       "proxy_at": [],
-      "precedent": "Open-H-Embodiment action convention; Versius console fields in Open-H metadata",
+      "precedent": "Open-H-Embodiment action convention; Versius console fields in Open-H metadata; instrument-mounted logger for conventional laparoscopy (Yee et al., 2026)",
       "level": "frame",
       "in_guide": {
         "action": true,
-        "observation.meta.console_input": false
+        "observation.meta.console_input": false,
+        "observation.meta.embodiment": false
       },
       "dtype_shape": "float32 (D,): per arm position (3), rotation (6-D), jaw (1); camera command; console input as recorded",
       "units": "metres, 6-D rotation (unitless), jaw in radians; reference frame stated in the dataset README",
       "min_rate_hz": 30,
       "sync_tolerance_ms": 10,
-      "storage": "per frame; controller-rate copy (>= 100 Hz recommended) in sidecar"
+      "storage": "per frame; controller-rate copy (>= 100 Hz recommended) in sidecar",
+      "embodiment": {
+        "field": "observation.meta.embodiment",
+        "values": [
+          "robotic_teleoperation",
+          "robotic_autonomous",
+          "handheld_instrumented"
+        ],
+        "note": "For handheld_instrumented recordings (conventional laparoscopy with an instrument-mounted logger), `action` holds the instrument shaft pose and jaw state reported by the logger, expressed in the frame stated in the README; there is no separate commanded set-point, and the logger stream is also the realized-action channel, with value_source sensor_estimated. Precedent: instrument-mounted logger with inertial, time-of-flight and Hall sensors, used to train a policy executed by a robot in live rabbits (Yee et al., 2026)."
+      }
     },
     {
       "channel": "teleoperation_mode_and_camera",
@@ -118,7 +144,7 @@
     {
       "channel": "realized_action",
       "field": "observation.tip_pose_tracked; observation.state",
-      "content": "instrument-tip pose tracked independently of the motors and of the predicted endoscopic frames (optical tracker outside the endoscopic view, in-instrument sensor, or electromagnetic tracking with metal distortion characterized); used as a verification label and to supervise a command-to-tip forward model, not as a policy input; encoder-derived joint and jaw state recorded as a separate, lower-grade channel",
+      "content": "instrument-tip pose tracked independently of the motors and of the predicted endoscopic frames (optical tracker outside the endoscopic view, in-instrument sensor or instrument-mounted logger, or electromagnetic tracking with metal distortion characterized); used as a verification label and to supervise a command-to-tip forward model, not as a policy input; encoder-derived joint and jaw state recorded as a separate, lower-grade channel",
       "in_open_h_v3": "subset",
       "measurable_at": [
         1,
@@ -128,7 +154,7 @@
         3,
         4
       ],
-      "precedent": "SurgSync set-point + measured state (Zhou et al., 2026); SRT relative actions (Kim et al., 2024)",
+      "precedent": "SurgSync set-point + measured state (Zhou et al., 2026); SRT relative actions (Kim et al., 2024); instrument-mounted logger (Yee et al., 2026)",
       "level": "frame",
       "in_guide": {
         "observation.state": true,
@@ -138,12 +164,16 @@
       "units": "metres, quaternion; radians; tracker accuracy and calibration residual in the README",
       "min_rate_hz": 60,
       "sync_tolerance_ms": 10,
-      "storage": "per frame; native tracker rate in sidecar"
+      "storage": "per frame; native tracker rate in sidecar",
+      "value_source_allowed": [
+        "measured",
+        "sensor_estimated"
+      ]
     },
     {
       "channel": "force_contact",
       "field": "observation.meta.force_torque; observation.meta.force_torque_peak; observation.meta.force_impulse; observation.meta.contact",
-      "content": "6-axis tip or trocar force/torque; contact events with instrument and tissue identity; stored as a separately time-stamped high-rate stream with a per-frame window, peak and impulse (not resampled to the video frame rate)",
+      "content": "6-axis tip or trocar force/torque; contact events with instrument and tissue identity; stored as a separately time-stamped high-rate stream with a per-frame window, peak and impulse (not resampled to the video frame rate); a bench sensor under the specimen is the reference (value_source measured), and sensors in the instrument or its handle, calibrated against it, carry force to settings without a bench sensor (value_source sensor_estimated)",
       "in_open_h_v3": "1 of 119 datasets (ultrasound)",
       "measurable_at": [
         1,
@@ -155,7 +185,7 @@
       "not_obtainable_at": [
         4
       ],
-      "precedent": "phantom on F/T sensor (Schuessler et al., 2024); da Vinci 5 force feedback telemetry (Kneuertz et al., 2025)",
+      "precedent": "phantom on F/T sensor (Schuessler et al., 2024); da Vinci 5 force feedback telemetry (Kneuertz et al., 2025); six-axis handle force on porcine tissue (HumynexSurg-1, Huang et al., 2026)",
       "level": "frame",
       "in_guide": {
         "observation.meta.force_torque": true,
@@ -168,7 +198,11 @@
       "min_rate_hz": 100,
       "recommended_rate_hz": 1000,
       "sync_tolerance_ms": 5,
-      "storage": "per-frame sample, peak and impulse; native-rate stream in sidecar (never only resampled to the frame rate)"
+      "storage": "per-frame sample, peak and impulse; native-rate stream in sidecar (never only resampled to the frame rate)",
+      "value_source_allowed": [
+        "measured",
+        "sensor_estimated"
+      ]
     },
     {
       "channel": "energy_telemetry",
@@ -197,19 +231,17 @@
     {
       "channel": "tissue_state",
       "field": "observation.meta.tissue.surface; observation.meta.tissue.markers; context.material (meta/episodes)",
-      "content": "surface geometry, marker trajectories or deformation field, pre/post imaging (CT, ultrasound), calibrated material parameters",
+      "content": "surface geometry, marker trajectories or deformation field, pre/post imaging (CT, ultrasound), calibrated material parameters; video-inferred surface and point tracks (pseudo-scale, no load) are stored as separate features with value_source video_inferred and are checked against measured geometry",
       "in_open_h_v3": "no",
       "measurable_at": [
         1,
         2
       ],
       "proxy_at": [
-        3
-      ],
-      "not_obtainable_at": [
+        3,
         4
       ],
-      "precedent": "GAUGE-style measurement tasks (Wang et al., 2026); phantom validation vs ex vivo (Schuessler et al., 2024)",
+      "precedent": "GAUGE-style measurement tasks (Wang et al., 2026); phantom validation vs ex vivo (Schuessler et al., 2024); video-inferred 3D point tracks (SurgTAP-3D, Guo et al., 2026); physics-aware reconstruction (EndoGSim, Liu et al., 2026)",
       "level": "frame",
       "in_guide": {
         "observation.meta.tissue.surface": false,
@@ -220,7 +252,12 @@
       "units": "metres; material parameters with units and calibration protocol",
       "min_rate_hz": 30,
       "sync_tolerance_ms": 17,
-      "storage": "per frame where tracked; pre/post imaging referenced per episode"
+      "storage": "per frame where tracked; pre/post imaging referenced per episode",
+      "value_source_allowed": [
+        "measured",
+        "video_inferred",
+        "simulated"
+      ]
     },
     {
       "channel": "task_safety_signals",
@@ -302,8 +339,8 @@
     },
     {
       "channel": "provenance_uncertainty",
-      "field": "meta/info.json; dataset README (guide template, in meta/); <feature>.missing_reason",
-      "content": "institution, device version, calibration, sensor noise; explicit missingness with reason; quasi-identifier flags (institution, exact dates, device serial, rare pathology, operator) coarsened or withheld on export",
+      "field": "meta/info.json; dataset README (guide template, in meta/); <feature>.missing_reason; <feature>.value_source; <feature>.source_method",
+      "content": "institution, device version, calibration, sensor noise; explicit missingness with reason; value source and method for every feature; quasi-identifier flags (institution, exact dates, device serial, rare pathology, operator) coarsened or withheld on export",
       "in_open_h_v3": "partial",
       "measurable_at": [
         1,
@@ -317,7 +354,9 @@
       "in_guide": {
         "meta/info.json": true,
         "dataset README template": true,
-        "<feature>.missing_reason": false
+        "<feature>.missing_reason": false,
+        "<feature>.value_source": false,
+        "<feature>.source_method": false
       },
       "dtype_shape": "strings and calibration files; missing_reason enum per feature; synchronization method documented in the README as the guide requires",
       "units": "n/a",
@@ -354,7 +393,7 @@
         "ImitateCholec (Hansen et al., 2026)",
         "Cosmos-Surg ex vivo set (Zbinden et al., 2025)",
         "SurgSync (Zhou et al., 2026)",
-        "OR-X"
+        "HumynexSurg-1, handle force on porcine tissue (Huang et al., 2026)"
       ]
     },
     "3": {
@@ -373,23 +412,27 @@
       ]
     },
     "4": {
-      "name": "clinical teleoperation at scale",
+      "name": "clinical recording at scale (robotic teleoperation and instrumented laparoscopy)",
       "uniquely_supplies": [
         "appearance",
         "procedure diversity",
         "outcomes",
-        "vendor force telemetry (governance-dependent)"
+        "vendor force telemetry (governance-dependent)",
+        "action-labelled conventional laparoscopy through instrument-mounted loggers"
       ],
       "precedents": [
         "Open-H clinical subset (Open-H-Embodiment Consortium et al., 2026)",
-        "SAGES video framework (Eckhoff et al., 2023)"
+        "SAGES video framework (Eckhoff et al., 2023)",
+        "instrument-mounted logger for laparoscopic demonstrations (Yee et al., 2026)",
+        "latent actions learned from action-free surgical video, to be mapped to a control interface (Koju et al., 2025; Koju et al., 2026)"
       ]
     }
   },
   "planned_revisions": [
     "Propose the keys with in_guide=false to the Open-H maintainers.",
     "Revise rates and tolerances after a Tier 1 pilot.",
-    "Provide a validator (schema check + missingness audit) alongside the converter."
+    "Provide a validator (schema check + missingness audit) alongside the converter.",
+    "Add value_source checks to the validator (Gate 1 accepts measured values only)."
   ],
   "license": "CC-BY-4.0",
   "never_exported": [

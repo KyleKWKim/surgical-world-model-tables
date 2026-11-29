@@ -2,6 +2,12 @@
 
 Additions and corrections to the literature tables, the role map, and the schema, newest first.
 
+## 2026-11-30 — schema 0.5: value source, hand-held instruments, Tier 4
+
+- **Schema (`schema/episode_schema.json`, version 0.5).** Every feature now carries `value_source` (measured, sensor_estimated, video_inferred, simulated) and `source_method`; Gate 1 uses measured values only. New `observation.meta.embodiment` (robotic_teleoperation, robotic_autonomous, handheld_instrumented): for conventional laparoscopy recorded with an instrument-mounted logger, `action` holds the instrument pose and jaw state from the logger, which also serves as a sensor-estimated realized action (Yee et al., 2026). Force: a bench sensor is the reference and instrument or handle sensors are calibrated against it (HumynexSurg-1, Huang et al., 2026). Tissue state: video-inferred point tracks are kept as a separate inferred feature (SurgTAP-3D, Guo et al., 2026; EndoGSim, Liu et al., 2026), so Tier 4 is now a proxy tier for this channel. Tier 4 is renamed "clinical recording at scale (robotic teleoperation and instrumented laparoscopy)", with latent actions from action-free video listed as a precedent (Koju et al., 2025, 2026). OR-X removed from the Tier 2 precedents in the JSON, as it already had been in S4 on 2026-11-27.
+- **S4.** The same changes in the table: hand-held action in the commanded-action row, instrument-mounted logger as a realized-action instrument, the reference/calibrated division for force, video-inferred tracks in the tissue row (Tier 4 partial), the value-source field in the provenance row, and a table note. `tables/supplementary_tables_S1-S4.pdf` rebuilt.
+- **Figure.** `figures/simulation_grade_data.pdf`: Tier 4 renamed in panel B and the new precedents added.
+
 ## 2026-11-27 — corrections after checking every cited source against its full text
 
 - **S1 (physics-based simulators).** Mussin et al.: MPM step time 1.7–5.9 ms (was 2.1–5.9). TET: landmark error is an RMSE of 11.8 mm (rigid registration 5.9 mm, static model 14.2 mm), not a median. ORBIT-Surgical needle lift is marked as a state-based policy.
