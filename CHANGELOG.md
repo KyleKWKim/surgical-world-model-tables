@@ -5,6 +5,7 @@ Additions and corrections to the literature tables, the role map, and the schema
 ## 2026-11-30 — regulatory row of S5, article title
 
 - **S5 (`governance/table_S5_governance_checklist.md`), Part C, regulatory evidence.** The FDA guidance on the credibility of computational modeling and simulation defines its subject as first-principles (physics-based or mechanistic) models and excludes statistical or data-driven models. The row now says that a physics-based simulator is judged under ASME V&V 40 and that guidance, and that for data-driven models Gate 1's measurement-based validation would be the corresponding evidence.
+- **Figures.** `figures/simulation_grade_data.pdf`: the three gate boxes of panel C now state what each gate measures; the proposed pass rules are in Supplementary Table 6 of the article. `figures/role_map.*`: the footer says that the condition in a hatched cell is the review's hypothesis. `figures/data_behind_surgical_world_models.*`: the Cosmos bar is labelled as raw video before curation, and the heading of the note in panel A reads "The gap is also in channels."
 - **README.** The article title is now "World models as training simulators for surgical robots".
 
 ## 2026-11-30 — schema 0.5: value source, hand-held instruments, Tier 4
