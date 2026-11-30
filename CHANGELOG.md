@@ -2,6 +2,11 @@
 
 Additions and corrections to the literature tables, the role map, and the schema, newest first.
 
+## 2026-11-30 — regulatory row of S5, article title
+
+- **S5 (`governance/table_S5_governance_checklist.md`), Part C, regulatory evidence.** The FDA guidance on the credibility of computational modeling and simulation defines its subject as first-principles (physics-based or mechanistic) models and excludes statistical or data-driven models. The row now says that a physics-based simulator is judged under ASME V&V 40 and that guidance, and that for data-driven models Gate 1's measurement-based validation would be the corresponding evidence.
+- **README.** The article title is now "World models as training simulators for surgical robots".
+
 ## 2026-11-30 — schema 0.5: value source, hand-held instruments, Tier 4
 
 - **Schema (`schema/episode_schema.json`, version 0.5).** Every feature now carries `value_source` (measured, sensor_estimated, video_inferred, simulated) and `source_method`; Gate 1 uses measured values only. New `observation.meta.embodiment` (robotic_teleoperation, robotic_autonomous, handheld_instrumented): for conventional laparoscopy recorded with an instrument-mounted logger, `action` holds the instrument pose and jaw state from the logger, which also serves as a sensor-estimated realized action (Yee et al., 2026). Force: a bench sensor is the reference and instrument or handle sensors are calibrated against it (HumynexSurg-1, Huang et al., 2026). Tissue state: video-inferred point tracks are kept as a separate inferred feature (SurgTAP-3D, Guo et al., 2026; EndoGSim, Liu et al., 2026), so Tier 4 is now a proxy tier for this channel. Tier 4 is renamed "clinical recording at scale (robotic teleoperation and instrumented laparoscopy)", with latent actions from action-free video listed as a precedent (Koju et al., 2025, 2026). OR-X removed from the Tier 2 precedents in the JSON, as it already had been in S4 on 2026-11-27.
