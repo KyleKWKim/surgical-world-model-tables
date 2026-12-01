@@ -2,9 +2,10 @@
 
 Additions and corrections to the literature tables, the role map, and the schema, newest first.
 
-## 2026-12-01 — role map: SurgCast
+## 2026-12-01 — role map: SurgCast; condition of role (f)
 
 - **Figures.** `figures/role_map.*`: SurgCast added to role (a) of the surgical-recordings row as an intended role (¶), as listed in S2.
+- **Figures.** `figures/role_map.*`: the condition in the open role (f) cell of the surgical-recordings row now reads "needs transitions beyond expert successes".
 
 ## 2026-12-01 — requirement ratings re-applied under a revised rubric; R2 checked against the sources
 
