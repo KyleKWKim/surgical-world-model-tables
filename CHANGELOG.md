@@ -2,6 +2,10 @@
 
 Additions and corrections to the literature tables, the role map, and the schema, newest first.
 
+## 2026-12-01 — role map: SurgCast
+
+- **Figures.** `figures/role_map.*`: SurgCast added to role (a) of the surgical-recordings row as an intended role (¶), as listed in S2.
+
 ## 2026-12-01 — requirement ratings re-applied under a revised rubric; R2 checked against the sources
 
 - **Rubric (notes of S1).** The six requirements are now rated as five functions (R1–R5: is the function present) and their verification (R6: has it been checked against reality). The rubric states that R1, R4, and R5 hold by construction in a physics engine for the states the engine represents, names the table columns from which each rating is read, and applies one yardstick for visual realism (R3) to rendered and generated images: a reported comparison with real endoscopic video. Transfer of a vision policy, which used to count towards R3, counts under R6. Validation against measurement, which used to be a condition of R2, counts under R6.
