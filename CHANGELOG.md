@@ -2,6 +2,12 @@
 
 Additions and corrections to the literature tables, the role map, and the schema, newest first.
 
+## 2026-12-01 (channels and requirements)
+
+- **S4 (schema by tier).** New column "Serves": the function (R1-R5) for which each channel is training data and the gate of verification (R6) that uses it as a held-out measurement. The assignment is ours.
+- **Schema (`schema/episode_schema.json`, version 0.6).** Each channel carries `serves_function` and `used_by_gate`; the top-level key `requirements` states the convention.
+- **Data-roadmap figure.** Panel A tags each channel row with the function it serves.
+
 ## 2026-12-01 (Open-H totals)
 
 - **S3 (datasets), note a.** The totals of the Open-H-Embodiment row stay those of the dataset paper (780 h, 125,815 episodes, 119 datasets). The note adds what the public release holds at revision `e29dda7`: 752 h and 120,571 episodes summed from `meta/info.json` over 154 folders (three folders state no frame count or frame rate).

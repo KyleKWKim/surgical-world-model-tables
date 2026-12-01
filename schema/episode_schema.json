@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Simulation-grade surgical episode schema (Supplementary File S1)",
   "description": "Machine-readable version of the episode schema of 'World Models as Training Simulators for Surgical Robots: A Review and a Data Roadmap' (Supplementary Table S4; Table 4 of the full-length version). Extends a state-action-transition-outcome episode with the Open-H-Embodiment action convention (Open-H-Embodiment Consortium et al., 2026). Field names follow the Open-H data contribution guide as read on 2026-11-25 (LeRobot dataset v3.0): `action`, `observation.state` and `observation.images.<view>` are the guide's core features, healthcare-specific channels use `observation.meta.<name>`, and `failure` / `recovery` are episode keys. `in_guide` is true where the guide defines the key and false where the key is proposed here. Per-frame features are stored at the dataset frame rate (LeRobot keeps one fps per dataset, in meta/info.json; `timestamp` = frame_index / fps); streams that need a higher rate are also stored at native rate in a sidecar file. Every channel may be absent, in which case `missing_reason` is REQUIRED. Tier codes: 1 = instrumented resettable phantom, 2 = ex vivo tissue with ground truth, 3 = in vivo animal, 4 = clinical recording at scale (robotic teleoperation and laparoscopy with instrument-mounted loggers). `measurable_at` lists tiers at which the channel can be measured directly; `proxy_at` lists tiers at which only a partial or proxy measurement exists. Every value carries a `value_source` (see `value_source`), so that measured, sensor-estimated and video-inferred labels are never mixed silently.",
-  "version": "0.5 (2026-11-30)",
+  "version": "0.6 (2026-12-01)",
   "missingness": {
     "convention": "Each channel object carries `present` (bool); when false, `missing_reason` is one of the enumerated values and all value fields are omitted (never zero-filled).",
     "missing_reason_enum": [
@@ -30,11 +30,24 @@
     },
     "precedents": "video-inferred kinematics (SurgiPose, Chen et al., 2025; SurgVIL, Chen et al., 2026); video-inferred tissue motion (SurgTAP-3D, Guo et al., 2026); metric depth reference (DRENDS, Loza-Galindo et al., 2026)"
   },
+  "requirements": {
+    "convention": "Each channel carries `serves_function`, the function of a training simulator (R1-R5) for which the channel is training data ('all' for provenance), and `used_by_gate`, the gates of verification (R6) that use the channel as a held-out measurement (1 measured physics, 2 policy-ranking fidelity, 3 action causality). The assignment is the authors'.",
+    "functions": {
+      "R1": "action-conditioned transition",
+      "R2": "soft-tissue, fluid, and energy phenomena",
+      "R3": "visual realism",
+      "R4": "reset, variation, and failure coverage",
+      "R5": "reward, termination, and safety signals"
+    },
+    "verification": "R6 verified fidelity"
+  },
   "channels": [
     {
       "channel": "context",
       "field": "context.* (columns of meta/episodes); observation.meta.tool",
       "content": "organ, pathology, inflammation grade, instrument type, energy device and settings, platform and software version",
+      "serves_function": "R4",
+      "used_by_gate": [],
       "in_open_h": "partial",
       "measurable_at": [
         1,
@@ -59,6 +72,8 @@
       "channel": "observation",
       "field": "observation.images.<view>; observation.images.<view>_depth; observation.meta.<view>.intrinsics",
       "content": "endoscope video with intrinsics, additional views, depth (stereo / ToF / structured light)",
+      "serves_function": "R3",
+      "used_by_gate": [],
       "in_open_h": "RGB all datasets; depth 24%",
       "measurable_at": [
         1,
@@ -85,6 +100,8 @@
       "channel": "commanded_action",
       "field": "action; observation.meta.console_input",
       "content": "set-point pose, jaw, and camera command as sent to the patient side; surgeon console input (hand-controller pose and buttons) as a separate field; for handheld instrumented recordings, the instrument pose and jaw state from an instrument-mounted logger (see `embodiment`)",
+      "serves_function": "R1",
+      "used_by_gate": [],
       "in_open_h": "partial (clinical Versius subsets record console input only)",
       "measurable_at": [
         1,
@@ -119,6 +136,10 @@
       "channel": "teleoperation_mode_and_camera",
       "field": "observation.meta.teleop_mode; observation.meta.motion_scale; observation.meta.endoscope_pose",
       "content": "teleoperation mode (following, clutch, camera control), motion-scaling factors, endoscope pose and zoom",
+      "serves_function": "R1",
+      "used_by_gate": [
+        3
+      ],
       "in_open_h": "partial (clutch button and scaling flags in Versius; no endoscope pose)",
       "measurable_at": [
         1,
@@ -145,6 +166,11 @@
       "channel": "realized_action",
       "field": "observation.tip_pose_tracked; observation.state",
       "content": "instrument-tip pose tracked independently of the motors and of the predicted endoscopic frames (optical tracker outside the endoscopic view, in-instrument sensor or instrument-mounted logger, or electromagnetic tracking with metal distortion characterized); used as a verification label and to supervise a command-to-tip forward model, not as a policy input; encoder-derived joint and jaw state recorded as a separate, lower-grade channel",
+      "serves_function": "R1",
+      "used_by_gate": [
+        1,
+        3
+      ],
       "in_open_h": "subset",
       "measurable_at": [
         1,
@@ -174,6 +200,10 @@
       "channel": "force_contact",
       "field": "observation.meta.force_torque; observation.meta.force_torque_peak; observation.meta.force_impulse; observation.meta.contact",
       "content": "6-axis tip or trocar force/torque; contact events with instrument and tissue identity; stored as a separately time-stamped high-rate stream with a per-frame window, peak and impulse (not resampled to the video frame rate); a bench sensor under the specimen is the reference (value_source measured), and sensors in the instrument or its handle, calibrated against it, carry force to settings without a bench sensor (value_source sensor_estimated)",
+      "serves_function": "R2",
+      "used_by_gate": [
+        1
+      ],
       "in_open_h": "1 of 119 datasets (ultrasound)",
       "measurable_at": [
         1,
@@ -208,6 +238,10 @@
       "channel": "energy_telemetry",
       "field": "observation.meta.energy",
       "content": "mode, power setting, activation intervals, generator log; Tier 1 hydrogel is a thermal proxy; Tier 4 generator logs only if exported and synchronized (e.g. ISO/IEEE 11073 SDC)",
+      "serves_function": "R2",
+      "used_by_gate": [
+        1
+      ],
       "in_open_h": "no",
       "measurable_at": [
         2,
@@ -232,6 +266,10 @@
       "channel": "tissue_state",
       "field": "observation.meta.tissue.surface; observation.meta.tissue.markers; context.material (meta/episodes)",
       "content": "surface geometry, marker trajectories or deformation field, pre/post imaging (CT, ultrasound), calibrated material parameters; video-inferred surface and point tracks (pseudo-scale, no load) are stored as separate features with value_source video_inferred and are checked against measured geometry",
+      "serves_function": "R2",
+      "used_by_gate": [
+        1
+      ],
       "in_open_h": "no",
       "measurable_at": [
         1,
@@ -263,6 +301,8 @@
       "channel": "task_safety_signals",
       "field": "instruction.text; observation.meta.phase; observation.meta.safety_event; task (meta/tasks.parquet)",
       "content": "sub-task boundaries, gesture labels, safety-boundary violations, operator take-overs; operator identity never exported",
+      "serves_function": "R5",
+      "used_by_gate": [],
       "in_open_h": "procedural annotation ~205 h",
       "measurable_at": [
         1,
@@ -290,6 +330,8 @@
       "channel": "failure_recovery",
       "field": "failure; recovery (episode keys); failure_cause; failure_deliberate",
       "content": "deliberate and natural failures with cause; recovery segments",
+      "serves_function": "R4",
+      "used_by_gate": [],
       "in_open_h": "partial",
       "measurable_at": [
         1,
@@ -317,6 +359,10 @@
       "channel": "outcome",
       "field": "outcome.* (columns of meta/episodes)",
       "content": "task success, tissue damage (thermography, histology), thermal spread, linked clinical outcome; clinical linkage performed inside the institution by an honest broker holding the re-identification key",
+      "serves_function": "R5",
+      "used_by_gate": [
+        2
+      ],
       "in_open_h": "no",
       "measurable_at": [
         1,
@@ -341,6 +387,10 @@
       "channel": "provenance_uncertainty",
       "field": "meta/info.json; dataset README (guide template, in meta/); <feature>.missing_reason; <feature>.value_source; <feature>.source_method",
       "content": "institution, device version, calibration, sensor noise; explicit missingness with reason; value source and method for every feature; quasi-identifier flags (institution, exact dates, device serial, rare pathology, operator) coarsened or withheld on export",
+      "serves_function": "all",
+      "used_by_gate": [
+        1
+      ],
       "in_open_h": "partial",
       "measurable_at": [
         1,
