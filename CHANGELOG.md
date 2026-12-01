@@ -2,6 +2,10 @@
 
 Additions and corrections to the literature tables, the role map, and the schema, newest first.
 
+## 2026-12-01 — rubric: world--action models under R1
+
+- **Rubric (notes of S1).** The partial level of R1 now names world--action models, which generate the action together with the future they predict. No rating changes (Surgical WAM was already rated partial).
+
 ## 2026-12-01 — role map: SurgCast; condition of role (f)
 
 - **Figures.** `figures/role_map.*`: SurgCast added to role (a) of the surgical-recordings row as an intended role (¶), as listed in S2.
