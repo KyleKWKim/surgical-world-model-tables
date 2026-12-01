@@ -2,6 +2,10 @@
 
 Additions and corrections to the literature tables, the role map, and the schema, newest first.
 
+## 2026-12-02 (role map, planning)
+
+- **Role map, role (f), surgical recordings.** The open cell now reads "Open: precedent used a broad corpus with failures" in place of "needs transitions beyond expert successes": the general-robotics precedent shows that such data sufficed, not that they are necessary. The key under the map is adjusted accordingly.
+
 ## 2026-12-01 (Tier 1 precedents)
 
 - **S4, schema, data-roadmap figure.** The AMBF suturing environment is removed from the Tier 1 precedents: it is a simulation environment with a phantom replica, not an instrumented recording bench. Its row in S1 is unchanged.
