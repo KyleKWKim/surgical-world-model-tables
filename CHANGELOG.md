@@ -2,6 +2,10 @@
 
 Additions and corrections to the literature tables, the role map, and the schema, newest first.
 
+## 2026-12-02 (force recordings outside S3)
+
+- **S3 (datasets), note.** The sentence on force-estimation recordings is corrected: they are outside the table because the table lists datasets used for world models or policy learning. The public recordings of Yang et al. (Zenodo 21036880; stereo video, joint state and measured tip force of a dVRK instrument on silicone and rigid interfaces) are named. The earlier note said such recordings were not public.
+
 ## 2026-12-02 (role map, planning)
 
 - **Role map, role (f), surgical recordings.** The open cell now reads "Open: precedent used a broad corpus with failures" in place of "needs transitions beyond expert successes": the general-robotics precedent shows that such data sufficed, not that they are necessary. The key under the map is adjusted accordingly.
