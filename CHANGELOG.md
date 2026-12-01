@@ -2,6 +2,10 @@
 
 Additions and corrections to the literature tables, the role map, and the schema, newest first.
 
+## 2026-12-01 (dataset name)
+
+- **Open-H-Embodiment.** The label "v3" is removed from S3, S4, the schema and the data figure. It denoted the third arXiv version of the dataset paper and is not a name the dataset uses. The schema key `in_open_h_v3` is renamed `in_open_h`.
+
 ## 2026-12-01 (basis of the Open-H audit)
 
 - **S3 (datasets), note a.** States where the action channel of the four clinical Versius datasets was read (release address, revision `e29dda7`, `meta/info.json` and `README.md` under `Surgical/cmr_surgical/`), the field names of `action` and `observation.state`, and how hours were computed. The label v3 and the totals of the row follow the third arXiv version of the dataset paper; the card of the release states 750 h and 120,000 trajectories in LeRobot format v2.1.

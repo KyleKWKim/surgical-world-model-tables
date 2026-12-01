@@ -12,7 +12,7 @@ The article reviews physics-based surgical simulators, world models in general r
 
 ![Role map of world models in robot learning](figures/role_map.png)
 
-**The data behind surgical world models.** (A) Training-corpus size for representative world models and for Open-H-Embodiment, the largest open surgical-robot corpus. (B) Composition of Open-H-Embodiment v3 by realism tier and by modality. (C) Presence of each channel a training simulator requires in twelve public surgical datasets.
+**The data behind surgical world models.** (A) Training-corpus size for representative world models and for Open-H-Embodiment, the largest open surgical-robot corpus. (B) Composition of Open-H-Embodiment by realism tier and by modality. (C) Presence of each channel a training simulator requires in twelve public surgical datasets.
 
 ![The data behind surgical world models](figures/data_behind_surgical_world_models.png)
 
