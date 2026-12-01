@@ -2,6 +2,10 @@
 
 Additions and corrections to the literature tables, the role map, and the schema, newest first.
 
+## 2026-12-01 (Tier 1 precedents)
+
+- **S4, schema, data-roadmap figure.** The AMBF suturing environment is removed from the Tier 1 precedents: it is a simulation environment with a phantom replica, not an instrumented recording bench. Its row in S1 is unchanged.
+
 ## 2026-12-01 (channels and requirements)
 
 - **S4 (schema by tier).** New column "Serves": the function (R1-R5) for which each channel is training data and the gate of verification (R6) that uses it as a held-out measurement. The assignment is ours.

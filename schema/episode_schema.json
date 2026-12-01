@@ -425,7 +425,6 @@
         "force and deformation ground truth"
       ],
       "precedents": [
-        "AMBF suturing phantom (Munawar et al., 2022)",
         "SutureBot (Haworth et al., 2025)",
         "DRENDS (Loza-Galindo et al., 2026)",
         "Schuessler et al., 2024",
