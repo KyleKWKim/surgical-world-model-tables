@@ -2,6 +2,10 @@
 
 Additions and corrections to the literature tables, the role map, and the schema, newest first.
 
+## 2026-12-01 (Open-H totals)
+
+- **S3 (datasets), note a.** The totals of the Open-H-Embodiment row stay those of the dataset paper (780 h, 125,815 episodes, 119 datasets). The note adds what the public release holds at revision `e29dda7`: 752 h and 120,571 episodes summed from `meta/info.json` over 154 folders (three folders state no frame count or frame rate).
+
 ## 2026-12-01 (dataset name)
 
 - **Open-H-Embodiment.** The label "v3" is removed from S3, S4, the schema and the data figure. It denoted the third arXiv version of the dataset paper and is not a name the dataset uses. The schema key `in_open_h_v3` is renamed `in_open_h`.
