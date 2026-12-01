@@ -2,6 +2,11 @@
 
 Additions and corrections to the literature tables, the role map, and the schema, newest first.
 
+## 2026-12-01 (basis of the Open-H audit)
+
+- **S3 (datasets), note a.** States where the action channel of the four clinical Versius datasets was read (release address, revision `e29dda7`, `meta/info.json` and `README.md` under `Surgical/cmr_surgical/`), the field names of `action` and `observation.state`, and how hours were computed. The label v3 and the totals of the row follow the third arXiv version of the dataset paper; the card of the release states 750 h and 120,000 trajectories in LeRobot format v2.1.
+- **S4 (schema by tier), caption.** The contribution guide specifies LeRobot dataset v3.0 for new contributions; the audited release is stored in v2.1.
+
 ## 2026-12-01 — rubric: world--action models under R1
 
 - **Rubric (notes of S1).** The partial level of R1 now names world--action models, which generate the action together with the future they predict. No rating changes (Surgical WAM was already rated partial).
