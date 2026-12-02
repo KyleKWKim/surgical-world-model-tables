@@ -2,6 +2,20 @@
 
 Additions and corrections to the literature tables, the role map, and the schema, newest first.
 
+## 2026-12-03 (third mock review: source corrections)
+
+Each change was checked against the source named.
+
+- **S3, Open-H row and note a.** The feature names of all 165 `meta/info.json` files of the release (revision e29dda7) were scanned with the new `scripts/scan_open_h_features.py`. A six-axis force-torque channel is in three folders from two ultrasound contributions (16.7 h), not one; tracker-measured poses are in four ultrasound folders and one colonoscopy folder; joint effort is in twelve folders; three folders (1 h) are labelled as failure or recovery. None of the force or tracker folders records surgical manipulation. The force cell reads "ultrasound only".
+- **S3, ImitateCholec.** Failure / recovery is partial: the paper records 5,155 recoveries staged from atypical instrument placements, not failed actions (Sci. Data article, read in full text).
+- **S3 notes.** SurgPose is described as it is (joint states and forward kinematics with ultraviolet-marked keypoints in stereo video of pre-programmed motion). The ex vivo force recording of Pannek et al. is available on request (repository README), not unreleased.
+- **S4 and schema 0.10.** Prior work for force: the phantom of Schüßler et al. is a force-displacement model from retraction demonstrations; da Vinci 5 senses three-axis tip force without grip force; the HumynexSurg-1 channel is hand force-torque, not yet validated.
+- **S1.** The CRESSim-Neo throughput is that of a non-surgical soft-body pushing task (Section V-B of the paper).
+- **S2.** Cosmos3-H-Dreams was reviewed on 120 clips of 7.2 s from 10 held-out recordings (model card).
+- **Fig. 2.** KineState-SWAM added to role (e), S2-HWM to role (c) of the simulator row; the open role (f) cell reads "no manipulation model learned from surgical video found".
+- **Fig. 3C.** ImitateCholec failure / recovery shown as partial.
+- `tables/supplementary_tables_S1-S4.pdf` has not been rebuilt for this change.
+
 ## 2026-12-02 (wording: rubric, untested)
 
 - **S1, S2.** "Rating rubric" and "the rubric in the notes" become "rating criteria" and "the criteria in the notes"; README likewise.
