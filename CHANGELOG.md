@@ -2,6 +2,12 @@
 
 Additions and corrections to the literature tables, the role map, and the schema, newest first.
 
+## 2026-12-02 (wording: rubric, untested)
+
+- **S1, S2.** "Rating rubric" and "the rubric in the notes" become "rating criteria" and "the criteria in the notes"; README likewise.
+- **S5.** "costs are untested" becomes "costs have not been tested".
+- `tables/supplementary_tables_S1-S4.pdf` has not been rebuilt for this change.
+
 ## 2026-12-02 (wording: uncommon terms)
 
 Words that are rare in the full texts of medical-AI and robotics journals, or informal, are replaced.

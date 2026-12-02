@@ -22,7 +22,7 @@ The episode schema, acquisition tiers, and hardware-in-the-loop cycle are drawn 
 
 | Path | Content |
 |---|---|
-| `tables/supplementary_tables_S1-S4.pdf` | Supplementary Tables S1–S4 as submitted: physics-based surgical simulators (S1, with the rating rubric for requirements R1–R6), surgical world models on the role map (S2), public surgical datasets and the channels a training simulator requires (S3), and the episode schema by acquisition tier (S4) |
+| `tables/supplementary_tables_S1-S4.pdf` | Supplementary Tables S1–S4 as submitted: physics-based surgical simulators (S1, with the rating criteria for requirements R1–R6), surgical world models on the role map (S2), public surgical datasets and the channels a training simulator requires (S3), and the episode schema by acquisition tier (S4) |
 | `tables/*.tex` | LaTeX sources of the four tables |
 | `figures/role_map.pdf`, `.png` | Role map of world models in robot learning (Figure 2 of the article) |
 | `figures/data_behind_surgical_world_models.pdf`, `.png` | The data behind surgical world models (Figure 3 of the article) |
