@@ -2,6 +2,12 @@
 
 Additions and corrections to the literature tables, the role map, and the schema, newest first.
 
+## 2026-12-02 (internal consistency)
+
+- **Schema 0.7.** The description gives the article's current title and points to Supplementary Table 4. The tier precedents are the same as in Fig. 4B and Supplementary Table 4; Cosmos-Surg-dVRK is cited by its year of publication (2026). Vendor force telemetry is no longer listed as something Tier 4 supplies: force at Tier 4 is vendor-held and is not obtainable by the recording group (`not_obtainable_at` unchanged).
+- **S4 (schema and tiers).** Precedents by tier aligned with Fig. 4B and the schema; Tier 4 force cell reads "vendor-held telemetry".
+- **Fig. 4.** Realized-action row labelled "tracked tip; encoders as proxy", so that the partial public-data cell (encoder state) matches Supplementary Table 4; the Tier 4 item "vendor force telemetry where exported" is removed.
+
 ## 2026-12-02 (confirmation search)
 
 The three statements of absence were checked again in PubMed, OpenAlex, and Semantic Scholar on 2 December 2026.

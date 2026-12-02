@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Simulation-grade surgical episode schema (Supplementary File S1)",
-  "description": "Machine-readable version of the episode schema of 'World Models as Training Simulators for Surgical Robots: A Review and a Data Roadmap' (Supplementary Table S4; Table 4 of the full-length version). Extends a state-action-transition-outcome episode with the Open-H-Embodiment action convention (Open-H-Embodiment Consortium et al., 2026). Field names follow the Open-H data contribution guide as read on 2026-11-25 (LeRobot dataset v3.0): `action`, `observation.state` and `observation.images.<view>` are the guide's core features, healthcare-specific channels use `observation.meta.<name>`, and `failure` / `recovery` are episode keys. `in_guide` is true where the guide defines the key and false where the key is proposed here. Per-frame features are stored at the dataset frame rate (LeRobot keeps one fps per dataset, in meta/info.json; `timestamp` = frame_index / fps); streams that need a higher rate are also stored at native rate in a sidecar file. Every channel may be absent, in which case `missing_reason` is REQUIRED. Tier codes: 1 = instrumented resettable phantom, 2 = ex vivo tissue with ground truth, 3 = in vivo animal, 4 = clinical recording at scale (robotic teleoperation and laparoscopy with instrument-mounted loggers). `measurable_at` lists tiers at which the channel can be measured directly; `proxy_at` lists tiers at which only a partial or proxy measurement exists. Every value carries a `value_source` (see `value_source`), so that measured, sensor-estimated and video-inferred labels are never mixed silently.",
-  "version": "0.6 (2026-12-01)",
+  "description": "Machine-readable version of the episode schema of 'World models as training simulators for surgical robots' (Supplementary Table 4). Extends a state-action-transition-outcome episode with the Open-H-Embodiment action convention (Open-H-Embodiment Consortium et al., 2026). Field names follow the Open-H data contribution guide as read on 2026-11-25 (LeRobot dataset v3.0): `action`, `observation.state` and `observation.images.<view>` are the guide's core features, healthcare-specific channels use `observation.meta.<name>`, and `failure` / `recovery` are episode keys. `in_guide` is true where the guide defines the key and false where the key is proposed here. Per-frame features are stored at the dataset frame rate (LeRobot keeps one fps per dataset, in meta/info.json; `timestamp` = frame_index / fps); streams that need a higher rate are also stored at native rate in a sidecar file. Every channel may be absent, in which case `missing_reason` is REQUIRED. Tier codes: 1 = instrumented resettable phantom, 2 = ex vivo tissue with ground truth, 3 = in vivo animal, 4 = clinical recording at scale (robotic teleoperation and laparoscopy with instrument-mounted loggers). `measurable_at` lists tiers at which the channel can be measured directly; `proxy_at` lists tiers at which only a partial or proxy measurement exists. Every value carries a `value_source` (see `value_source`), so that measured, sensor-estimated and video-inferred labels are never mixed silently.",
+  "version": "0.7 (2026-12-02)",
   "missingness": {
     "convention": "Each channel object carries `present` (bool); when false, `missing_reason` is one of the enumerated values and all value fields are omitted (never zero-filled).",
     "missing_reason_enum": [
@@ -425,10 +425,9 @@
         "force and deformation ground truth"
       ],
       "precedents": [
-        "SutureBot (Haworth et al., 2025)",
-        "DRENDS (Loza-Galindo et al., 2026)",
         "Schuessler et al., 2024",
-        "Kilmer et al., 2025"
+        "Kilmer et al., 2025",
+        "SutureBot (Haworth et al., 2025)"
       ]
     },
     "2": {
@@ -439,10 +438,10 @@
         "bleeding from errors when perfused by a pulsatile pump"
       ],
       "precedents": [
-        "ImitateCholec (Hansen et al., 2026)",
-        "Cosmos-Surg ex vivo set (Zbinden et al., 2025)",
+        "ImitateCholec (Hansen et al., 2026), also used by Cosmos-Surg-dVRK (Zbinden et al., 2026)",
         "SurgSync (Zhou et al., 2026)",
-        "HumynexSurg-1, handle force on porcine tissue (Huang et al., 2026)"
+        "HumynexSurg-1, handle force on porcine tissue (Huang et al., 2026)",
+        "perfused-organ trainer (Nickel et al., 2017)"
       ]
     },
     "3": {
@@ -466,14 +465,14 @@
         "appearance",
         "procedure diversity",
         "outcomes",
-        "vendor force telemetry (governance-dependent)",
         "action-labelled conventional laparoscopy through instrument-mounted loggers"
       ],
       "precedents": [
-        "Open-H clinical subset (Open-H-Embodiment Consortium et al., 2026)",
+        "Surgical Data Factory outcome linkage (Oh et al., 2026)",
         "SAGES video framework (Eckhoff et al., 2023)",
-        "instrument-mounted logger for laparoscopic demonstrations (Yee et al., 2026)",
-        "latent actions learned from action-free surgical video, to be mapped to a control interface (Koju et al., 2025; Koju et al., 2026)"
+        "Open-H clinical subset (Open-H-Embodiment Consortium et al., 2026)",
+        "da Vinci 5 force feedback telemetry, vendor-held (Kneuertz et al., 2025)",
+        "instrument-mounted logger for laparoscopic demonstrations (Yee et al., 2026)"
       ]
     }
   },
