@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Simulation-grade surgical episode schema (Supplementary File S1)",
-  "description": "Machine-readable version of the episode schema of 'World models as training simulators for surgical robots' (Supplementary Table 4). Extends a state-action-transition-outcome episode with the Open-H-Embodiment action convention (Open-H-Embodiment Consortium et al., 2026). Field names follow the Open-H data contribution guide as read on 2026-11-25 (LeRobot dataset v3.0): `action`, `observation.state` and `observation.images.<view>` are the guide's core features, healthcare-specific channels use `observation.meta.<name>`, and `failure` / `recovery` are episode keys. `in_guide` is true where the guide defines the key and false where the key is proposed here. Per-frame features are stored at the dataset frame rate (LeRobot keeps one fps per dataset, in meta/info.json; `timestamp` = frame_index / fps); streams that need a higher rate are also stored at native rate in a sidecar file. Every channel may be absent, in which case `missing_reason` is REQUIRED. Tier codes: 1 = instrumented resettable phantom, 2 = ex vivo tissue with ground truth, 3 = in vivo animal, 4 = clinical recording at scale (robotic teleoperation and laparoscopy with instrument-mounted loggers). `measurable_at` lists tiers at which the channel can be measured directly; `proxy_at` lists tiers at which only a partial or proxy measurement exists. Every value carries a `value_source` (see `value_source`), so that measured, sensor-estimated and video-inferred labels are never mixed silently.",
-  "version": "0.7 (2026-12-02)",
+  "description": "Machine-readable version of the episode schema of 'World models as training simulators for surgical robots' (Supplementary Table 4). Extends a state-action-transition-outcome episode with the Open-H-Embodiment action convention (Open-H-Embodiment Consortium et al., 2026). Field names follow the Open-H data contribution guide as read on 2026-11-25 (LeRobot dataset v3.0): `action`, `observation.state` and `observation.images.<view>` are the guide's core features, healthcare-specific channels use `observation.meta.<name>`, and `failure` / `recovery` are episode keys. `in_guide` is true where the guide defines the key and false where the key is added by this schema. Per-frame features are stored at the dataset frame rate (LeRobot keeps one fps per dataset, in meta/info.json; `timestamp` = frame_index / fps); streams that need a higher rate are also stored at native rate in a sidecar file. Every channel may be absent, in which case `missing_reason` is REQUIRED. Tier codes: 1 = instrumented resettable phantom, 2 = ex vivo tissue with ground truth, 3 = in vivo animal, 4 = clinical recording at scale (robotic teleoperation and laparoscopy with instrument-mounted loggers). `measurable_at` lists tiers at which the channel can be measured directly; `proxy_at` lists tiers at which only a partial or proxy measurement exists. Every value carries a `value_source` (see `value_source`), so that measured, sensor-estimated and video-inferred labels are never mixed silently.",
+  "version": "0.8 (2026-12-02)",
   "missingness": {
     "convention": "Each channel object carries `present` (bool); when false, `missing_reason` is one of the enumerated values and all value fields are omitted (never zero-filled).",
     "missing_reason_enum": [
@@ -476,11 +476,11 @@
       ]
     }
   },
-  "planned_revisions": [
-    "Propose the keys with in_guide=false to the Open-H maintainers.",
-    "Revise rates and tolerances after a Tier 1 pilot.",
-    "Provide a validator (schema check + missingness audit) alongside the converter.",
-    "Add value_source checks to the validator (Gate 1 accepts measured values only)."
+  "open_items": [
+    "Keys with in_guide=false have not been submitted to or agreed with the Open-H maintainers.",
+    "Rates and tolerances have not been tested in a Tier 1 pilot.",
+    "No converter from existing recordings and no validator (schema check and missingness audit) accompany the schema.",
+    "Gate 1 accepts measured values only, so a validator would have to check value_source."
   ],
   "license": "CC-BY-4.0",
   "never_exported": [
@@ -507,7 +507,7 @@
       ],
       "purpose": "native-rate streams (force/torque, contact, controller-rate kinematics, generator log) that one dataset fps cannot hold"
     },
-    "rates_and_tolerances": "starting recommendations of this review's authors, to be revised after a Tier 1 pilot; not agreed with the guide's maintainers"
+    "rates_and_tolerances": "set by this review's authors; not tested in a Tier 1 pilot and not agreed with the guide's maintainers"
   },
   "sync_tolerance_note": "Tolerances are the largest acceptable offset from the video frame timestamp after synchronization. 10 ms is the multi-modal synchronization latency that the SurgSync recorder reports for a dVRK; the tissue tolerance is half a frame period at 30 Hz and the annotation tolerance one frame period."
 }

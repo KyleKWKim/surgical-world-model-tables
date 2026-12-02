@@ -2,6 +2,14 @@
 
 Additions and corrections to the literature tables, the role map, and the schema, newest first.
 
+## 2026-12-02 (re-review S-11)
+
+- **Schema 0.8.** `planned_revisions` is renamed `open_items` and its entries are stated as open conditions (keys not yet agreed with the Open-H maintainers, rates and tolerances untested in a Tier 1 pilot, no converter or validator). Keys with `in_guide=false` are described as added by this schema, and the rates and tolerances as set by the authors.
+- **S4.** The note marks keys the guide does not define without calling them proposed, and states that the rates and tolerances have been neither tested in a Tier 1 pilot nor agreed with the guide's maintainers.
+- **S5.** Retitled "Conditions for pooling simulation-grade surgical data across institutions". Column "Asked to contribute" becomes "Contribution"; "Rule assumed in the proposal" becomes "Rule assumed here"; obligations ("must", "will") are stated as conditions ("would have to"); the convener's risk reads "Perceived partiality"; the last sentence of Part C matches the article. The companion line gives the article's current title, and Tier 4 is "clinical recording".
+- **README.** The article is described as assembling published precedents into a roadmap.
+- `tables/supplementary_tables_S1-S4.pdf` has not been rebuilt for this change.
+
 ## 2026-12-02 (re-review S-18)
 
 - **Fig. 4C.** The sub-labels "+ tip forward model" and "key-frame rollouts" are removed; neither is explained in the article.

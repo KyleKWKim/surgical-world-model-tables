@@ -1,40 +1,40 @@
-# Supplementary Table S5. Governance checklist for a simulation-grade surgical data consortium
+# Supplementary Table S5. Conditions for pooling simulation-grade surgical data across institutions
 
-Companion to Section 6.4 ("Governance and tooling") of *World Models as Training Simulators for Surgical Robots: A Review and a Data Roadmap*. The table lists, for each party, what a consortium asks of it, what it gains, the risk it bears, and the mitigation; the second part lists the consent, linkage, and export rules assumed for Tier 4 (clinical teleoperation) data; the third lists release rules for models trained on clinical data.
+Companion to the governance section of *World models as training simulators for surgical robots*. The table lists, for each party, what pooling would ask of it, what it would gain, the risk it would bear, and the mitigation; the second part lists the consent, linkage, and export rules assumed for Tier 4 (clinical recording) data; the third lists conditions for releasing models trained on clinical data.
 
 Abbreviations: GDPR, General Data Protection Regulation (European Union); HIPAA, Health Insurance Portability and Accountability Act (United States); EAES, European Association for Endoscopic Surgery; SAGES, Society of American Gastrointestinal and Endoscopic Surgeons; QI, quality improvement; TRE, trusted research environment; DUA, data-use agreement.
 
 ## Part A. Incentives, risks, and mitigations by party
 
-| Party | Asked to contribute | Gains | Risk borne | Mitigation |
+| Party | Contribution | Gains | Risk borne | Mitigation |
 |---|---|---|---|---|
 | Hospitals | Curated Tier 3–4 episodes with outcome linkage | Authorship and citation credit agreed in advance; access to models trained on pooled data; QI value | Curation cost; data-protection and reputational exposure | Standard DUA; honest-broker linkage inside the institution (Part B); TRE access instead of download where required |
 | Surgeons | Teleoperation records, including take-overs and boundary violations | Feedback on their own performance; credit | Recorded take-overs and boundary violations are a discoverable record of error | Operator identity removed on export; use restricted to research and QI; legal protection where it exists; safety-event fields optional |
-| Vendors | Device logs, force telemetry (da Vinci 5; Kneuertz et al., 2025), proprietary simulators | A shared benchmark for the autonomy features they will have to certify | Competitive and regulatory exposure | Embargoes; field-of-use clauses; aggregated releases; TREs. No published data-access agreement for surgical-robot telemetry exists; drafting one is part of the work |
+| Vendors | Device logs, force telemetry (da Vinci 5; Kneuertz et al., 2025), proprietary simulators | A shared benchmark for the autonomy features they would have to certify | Competitive and regulatory exposure | Embargoes; field-of-use clauses; aggregated releases; TREs. No data-access agreement for surgical-robot telemetry has been published, so pooling would need a new one |
 | Patients | Their recorded procedures and linked outcomes | Indirect benefit only | Residual re-identification risk | Stated consent model per dataset; quasi-identifier coarsening; never-exported fields (Part B) |
-| Convener (Open-H consortium, SAGES, or EAES) | A standard DUA and the schema extension | A common benchmark and dataset | Neutrality must be credible | Published DUA; governance metric = number of institutions and platforms contributing episodes in the schema, starting from the >50 institutions already contributing to Open-H (Open-H-Embodiment Consortium et al., 2026) |
+| Convener (Open-H consortium, SAGES, or EAES) | A standard DUA and the schema extension | A common benchmark and dataset | Perceived partiality | Published DUA; governance metric = number of institutions and platforms contributing episodes in the schema, starting from the >50 institutions already contributing to Open-H (Open-H-Embodiment Consortium et al., 2026) |
 
 ## Part B. Consent, outcome linkage, and export rules (Tier 4)
 
-| Item | Rule assumed in the proposal |
+| Item | Rule assumed here |
 |---|---|
 | Ethics determination | Each institution's ethics board determines whether recording is research or QI. |
 | Consent model | Stated per dataset: opt-in, or notice with opt-out where approved. |
-| Outcome linkage | Done inside the institution by an honest broker who holds the re-identification key; only de-identified linked outcomes leave. This is the opposite of the de-identification that SAGES prescribes for video, and is why it must be governed explicitly. |
+| Outcome linkage | Done inside the institution by an honest broker who holds the re-identification key; only de-identified linked outcomes leave. This is the opposite of the de-identification that SAGES prescribes for video, and so would need explicit governance. |
 | Safety-event fields | Boundary violations and operator take-overs are optional, recorded under QI governance where it exists, and exported without operator identity. |
 | Quasi-identifiers | Flagged in the provenance channel (institution, exact dates, device serial numbers, rare pathology, operator) and coarsened or withheld on export. |
 | Never exported | Direct identifiers; the re-identification key; exact dates; operator identity. |
-| Jurisdiction | An international consortium must satisfy both GDPR and HIPAA, which may mean Tier 4 access through a TRE rather than download. |
+| Jurisdiction | An international consortium would have to satisfy both GDPR and HIPAA, which may mean Tier 4 access through a TRE rather than download. |
 | Out-of-body frames | Removed before any release (Lavanchy et al., 2023). |
 
 ## Part C. Releasing models trained on clinical data
 
-| Item | Rule assumed in the proposal |
+| Item | Rule assumed here |
 |---|---|
 | Disclosure risk | Generative models can memorize and reproduce training examples (Carlini et al., 2023); releasing weights of a world model trained on Tier 4 video can disclose frames the custodian never released. |
 | Required statement | Every release states its mitigation: de-duplication, a memorization audit, differentially private training at some cost in fidelity (Dwork and Roth, 2014), or release of evaluators rather than generators. |
-| Federated training | Can bridge institutions where data cannot move (Rieke et al., 2020), but generalization to an unseen centre in the FedSurg challenge was poor (Kirchner et al., 2027; Kassem et al., 2023) and it has been shown for classifiers; for multi-billion-parameter video world models its communication, compute, and audit costs are untested. Expected first for evaluators, reward models, and fine-tuning adapters, not full pre-training. |
-| Regulatory evidence | Target autonomy is task-level under surgeon supervision (level 2 of Yang et al., 2017); in a review of surgical robots cleared by the FDA from 2015 to 2023, 86% were at the lowest level of autonomy (Lee et al., 2024). A physics-based simulator is judged as a computational model under ASME V&V 40 and the FDA credibility guidance (stated context of use; validation proportionate to the decision); that guidance does not cover data-driven models, for which Gate 1's measurement-based validation would be the corresponding evidence. The review argues for training feasibility, not patient benefit. |
+| Federated training | Can bridge institutions where data cannot move (Rieke et al., 2020), but generalization to an unseen centre in the FedSurg challenge was poor (Kirchner et al., 2027; Kassem et al., 2023) and it has been shown for classifiers; for multi-billion-parameter video world models its communication, compute, and audit costs are untested. Its first uses are likelier for evaluators, reward models, and fine-tuning adapters than for full pre-training. |
+| Regulatory evidence | The autonomy considered is task-level under surgeon supervision (level 2 of Yang et al., 2017); in a review of surgical robots cleared by the FDA from 2015 to 2023, 86% were at the lowest level of autonomy (Lee et al., 2024). A physics-based simulator is judged as a computational model under ASME V&V 40 and the FDA credibility guidance (stated context of use; validation proportionate to the decision); that guidance does not cover data-driven models, for which Gate 1's measurement-based validation would be the corresponding evidence. The review bears on whether a policy can be trained; patient benefit can be established only by clinical evaluation. |
 
 ## References
 
