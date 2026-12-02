@@ -2,6 +2,14 @@
 
 Additions and corrections to the literature tables, the role map, and the schema, newest first.
 
+## 2026-12-02 (re-review S-19, S-20)
+
+- **S3 (datasets), measured state.** The note states the criterion (full: measured joint and tip state of the active arms recorded beside the commanded set-point; partial: recorded only in part). JIGSAWS becomes partial (patient-side tip pose and velocity, no joints or set-point); ImitateCholec becomes full (current and target values of tip pose and joint state). Fig. 3C follows.
+- **S3, note a (correction).** The release metadata sum to 774 h and 123,296 episodes over 162 folders, not 752 h, 120,571 episodes and 154 folders: the earlier count missed eight folders nested one level deeper (`Surgical/jhu/imerse/wound_closure/point_labeled/...` and the SurgSync multitask and stitch-coldcut subfolders, 22.1 h together). The sum is now reproducible with `scripts/sum_open_h_metadata.py`.
+- **S2.** The Cosmos-Surg-dVRK row gives the preliminary failure-episode ablation (mean bias error and mean per-task Pearson with and without failure episodes; knot tying higher without).
+- **Fig. 3A.** Legend "robot action-paired" becomes "action-paired"; the article's legend notes that RDT2 hours are hand-held gripper demonstrations and that fewer than half of RoboJEPA's hours are action-paired.
+- **New:** `scripts/sum_open_h_metadata.py` (standard library only).
+
 ## 2026-12-02 (published versions)
 
 - Works cited as preprints whose published versions were confirmed on 2026-12-02 are now cited as published (MICCAI 2026, ICRA 2025, IROS 2025, IEEE T-ASE, IEEE Trans. Multimedia, Curr. Dir. Biomed. Eng.). **S2:** SAW is marked J. **Schema:** the liver-phantom authors are cited with the published spelling (Schüßler et al., 2024). **Fig. 4B:** same spelling.
