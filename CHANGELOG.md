@@ -2,6 +2,16 @@
 
 Additions and corrections to the literature tables, the role map, and the schema, newest first.
 
+## 2026-12-02 (wording: "precedent")
+
+"Precedent" is rare in the full texts of medical-AI and robotics journals (0.2–2.2% of articles, against 6–25% for "prior work" or "previous studies"), so it is replaced by more common terms.
+
+- **Schema 0.9.** The keys `precedent` and `precedents` are renamed `prior_work`.
+- **S4.** Column "Precedent / instrument" becomes "Prior work / instrument"; the note "Precedents by tier" becomes "Prior work by tier".
+- **Fig. 2 (role map).** In the role (f) cell, "precedent used" becomes "prior work used"; the legend reads "the data prior work used".
+- **README.** "published precedents" becomes "published work".
+- `tables/supplementary_tables_S1-S4.pdf` has not been rebuilt for this change.
+
 ## 2026-12-02 (re-review S-11)
 
 - **Schema 0.8.** `planned_revisions` is renamed `open_items` and its entries are stated as open conditions (keys not yet agreed with the Open-H maintainers, rates and tolerances untested in a Tier 1 pilot, no converter or validator). Keys with `in_guide=false` are described as added by this schema, and the rates and tolerances as set by the authors.

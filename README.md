@@ -4,7 +4,7 @@ Companion material for the review article
 
 > Kim, K., Oh, N., and Jung, K.-H. *World models as training simulators for surgical robots.* Manuscript in preparation.
 
-The article reviews physics-based surgical simulators, world models in general robot learning, and surgical world models against six requirements for a training simulator, and assembles published precedents into a roadmap to "simulation-grade" surgical data. This repository holds the parts of that work that are meant to be updated after publication.
+The article reviews physics-based surgical simulators, world models in general robot learning, and surgical world models against six requirements for a training simulator, and assembles published work into a roadmap to "simulation-grade" surgical data. This repository holds the parts of that work that are meant to be updated after publication.
 
 ## At a glance
 
