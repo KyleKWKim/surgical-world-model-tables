@@ -215,7 +215,7 @@
       "not_obtainable_at": [
         4
       ],
-      "precedent": "phantom on F/T sensor (Schuessler et al., 2024); da Vinci 5 force feedback telemetry (Kneuertz et al., 2025); six-axis handle force on porcine tissue (HumynexSurg-1, Huang et al., 2026)",
+      "precedent": "phantom on F/T sensor (Schüßler et al., 2024); da Vinci 5 force feedback telemetry (Kneuertz et al., 2025); six-axis handle force on porcine tissue (HumynexSurg-1, Huang et al., 2026)",
       "level": "frame",
       "in_guide": {
         "observation.meta.force_torque": true,
@@ -279,7 +279,7 @@
         3,
         4
       ],
-      "precedent": "GAUGE-style measurement tasks (Wang et al., 2026); phantom validation vs ex vivo (Schuessler et al., 2024); video-inferred 3D point tracks (SurgTAP-3D, Guo et al., 2026); physics-aware reconstruction (EndoGSim, Liu et al., 2026)",
+      "precedent": "GAUGE-style measurement tasks (Wang et al., 2026); phantom validation vs ex vivo (Schüßler et al., 2024); video-inferred 3D point tracks (SurgTAP-3D, Guo et al., 2026); physics-aware reconstruction (EndoGSim, Liu et al., 2026)",
       "level": "frame",
       "in_guide": {
         "observation.meta.tissue.surface": false,
@@ -425,7 +425,7 @@
         "force and deformation ground truth"
       ],
       "precedents": [
-        "Schuessler et al., 2024",
+        "Schüßler et al., 2024",
         "Kilmer et al., 2025",
         "SutureBot (Haworth et al., 2025)"
       ]

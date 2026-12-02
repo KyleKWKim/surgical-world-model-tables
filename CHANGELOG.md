@@ -2,6 +2,10 @@
 
 Additions and corrections to the literature tables, the role map, and the schema, newest first.
 
+## 2026-12-02 (published versions)
+
+- Works cited as preprints whose published versions were confirmed on 2026-12-02 are now cited as published (MICCAI 2026, ICRA 2025, IROS 2025, IEEE T-ASE, IEEE Trans. Multimedia, Curr. Dir. Biomed. Eng.). **S2:** SAW is marked J. **Schema:** the liver-phantom authors are cited with the published spelling (Schüßler et al., 2024). **Fig. 4B:** same spelling.
+
 ## 2026-12-02 (internal consistency)
 
 - **Schema 0.7.** The description gives the article's current title and points to Supplementary Table 4. The tier precedents are the same as in Fig. 4B and Supplementary Table 4; Cosmos-Surg-dVRK is cited by its year of publication (2026). Vendor force telemetry is no longer listed as something Tier 4 supplies: force at Tier 4 is vendor-held and is not obtainable by the recording group (`not_obtainable_at` unchanged).
