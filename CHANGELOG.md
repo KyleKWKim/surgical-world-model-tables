@@ -2,6 +2,14 @@
 
 Additions and corrections to the literature tables, the role map, and the schema, newest first.
 
+## 2026-12-02 (confirmation search)
+
+The three statements of absence were checked again in PubMed, OpenAlex, and Semantic Scholar on 2 December 2026.
+
+- **S2 (surgical world models), new rows.** Blob representation (Mennillo et al., kinematics-conditioned generation on JIGSAWS), the bronchoscopy agents of Wu et al. (a latent video world model that chooses among candidate actions during navigation on a phantom, ex vivo lungs, and a live pig; marked as navigation, outside the manipulation scope), KineState-SWAM (world-action model on ImitateCholec clips), and S2-HWM (latent world model learned in SurRoL). SurgWMBench is named in the notes; it proposes no model.
+- **S2, last row.** The open role (f) is stated for manipulation.
+- **S3 (datasets), note.** Five further force recordings are cited (Lee et al., DaFoEs, Iacono et al., Pannek et al., Zhang et al.); the two on ex vivo tissue have not been released.
+
 ## 2026-12-02 (force recordings outside S3)
 
 - **S3 (datasets), note.** The sentence on force-estimation recordings is corrected: they are outside the table because the table lists datasets used for world models or policy learning. The public recordings of Yang et al. (Zenodo 21036880; stereo video, joint state and measured tip force of a dVRK instrument on silicone and rigid interfaces) are named. The earlier note said such recordings were not public.
