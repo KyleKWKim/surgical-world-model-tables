@@ -2,6 +2,10 @@
 
 Additions and corrections to the literature tables, the role map, and the schema, newest first.
 
+## 2026-12-02 (re-review S-18)
+
+- **Fig. 4C.** The sub-labels "+ tip forward model" and "key-frame rollouts" are removed; neither is explained in the article.
+
 ## 2026-12-02 (re-review S-19, S-20)
 
 - **S3 (datasets), measured state.** The note states the criterion (full: measured joint and tip state of the active arms recorded beside the commanded set-point; partial: recorded only in part). JIGSAWS becomes partial (patient-side tip pose and velocity, no joints or set-point); ImitateCholec becomes full (current and target values of tip pose and joint state). Fig. 3C follows.
