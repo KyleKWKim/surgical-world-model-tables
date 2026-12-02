@@ -6,7 +6,7 @@ Additions and corrections to the literature tables, the role map, and the schema
 
 Words that are rare in the full texts of medical-AI and robotics journals, or informal, are replaced.
 
-- **S1.** "envs" becomes "environments"; "photoreal" becomes "photorealistic".
+- **S1.** "envs" becomes "environments"; "photoreal" becomes "photorealistic"; "unvalidated" becomes "not validated" (rubric and verdict), as in Fig. 1.
 - **S3.** "recorded beside the commanded set-point" becomes "alongside"; likewise in the half-mark definition.
 - **S5.** The convener's risk reads "Perceived bias".
 - **Fig. 4C.** Panel title "a data flywheel with hardware in the loop" becomes "a hardware-in-the-loop cycle".
