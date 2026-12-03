@@ -2,6 +2,10 @@
 
 Additions and corrections to the literature tables, the role map, and the schema, newest first.
 
+## 2026-12-03 (Gate 2 pass probabilities)
+
+- **`scripts/gate2_power.py` (new).** Reproduces the figures in the note to Supplementary Table 6 of the article: the analytic pass probabilities of the Gate 2 rule when success rates are known exactly (nine policies for a single coefficient of 0.7; 0.13 at ten policies and 0.8 from about 21 for four tasks), and a simulation that adds the noise of a finite number of rollouts per policy (0.39 at 21 policies and 0.8 from about 34 with ten rollouts on each side; lower when success rates lie close together). Requires NumPy; the seed is fixed.
+
 ## 2026-12-03 (third mock review: source corrections)
 
 Each change was checked against the source named.
