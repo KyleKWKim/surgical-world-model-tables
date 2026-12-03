@@ -2,6 +2,13 @@
 
 Additions and corrections to the literature tables, the role map, and the schema, newest first.
 
+## 2026-12-03 (S1, rating of R5 in physics simulators)
+
+- **Rating criteria, R5.** The highest level read "signals computed by the system", although in a physics engine it has been assigned by rule wherever the engine represents tissue. The criterion now says so: the signals are available from the system, computable from privileged state in a physics engine that represents tissue, whether or not a published task uses them.
+- **S1 rows checked against the rule.** ORBIT-Surgical goes from met to partially met on R5: the paper describes deformable thread, tubes and cloth and no simulated organ or tissue (arXiv 2404.16027, HTML version). The other nine rows rated met name a soft-tissue model; the soft-body branch of SurRoL is a material-point simulation of deformable tissue (arXiv 2402.01181, abstract).
+- **S1, RGB-D tetrahedralization.** The task cell adds the grasp-and-lift trials that the abstract reports (arXiv 2609.25642).
+- `tables/supplementary_tables_S1-S4.pdf` has not been rebuilt for this change.
+
 ## 2026-12-03 (governance checklist, schema 0.11)
 
 - **S5, consent model.** The dataset paper (arXiv 2604.21017) and the cards of the four clinical procedure sets of Open-H-Embodiment (`Surgical/cmr_surgical/{cholecystectomy,hysterectomy,inguinal_hernia,prostatectomy}/README.md`, revision e29dda7) were searched on 3 December 2026 for consent, ethics, IRB, institutional review, approval, anonymization, de-identification, pseudonymization, patient data, privacy, GDPR, HIPAA, and Helsinki. The cards contain none of these terms; the paper mentions review boards and privacy regulation only in general. The checklist records that no statement was found and that this does not show that consent or approval was lacking.
