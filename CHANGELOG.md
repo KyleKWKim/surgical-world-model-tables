@@ -2,6 +2,14 @@
 
 Additions and corrections to the literature tables, the role map, and the schema, newest first.
 
+## 2026-12-03 (governance checklist, schema 0.11)
+
+- **S5, consent model.** The dataset paper (arXiv 2604.21017) and the cards of the four clinical procedure sets of Open-H-Embodiment (`Surgical/cmr_surgical/{cholecystectomy,hysterectomy,inguinal_hernia,prostatectomy}/README.md`, revision e29dda7) were searched on 3 December 2026 for consent, ethics, IRB, institutional review, approval, anonymization, de-identification, pseudonymization, patient data, privacy, GDPR, HIPAA, and Helsinki. The cards contain none of these terms; the paper mentions review boards and privacy regulation only in general. The checklist records that no statement was found and that this does not show that consent or approval was lacking.
+- **S5, outcome linkage.** "De-identified linked outcomes" becomes "linked outcomes without direct identifiers", with the note that such data are pseudonymized in the terms of GDPR while the key exists (Recital 26).
+- **S5, regulatory evidence.** The 86% figure is given on the scale of the review it comes from (five levels; Lee et al., 2024), and the correspondence between Gate 1 and regulatory evidence is marked as our view.
+- **S4 and schema 0.11.** "Counterfactuals" at Tier 1 becomes "different actions from one state"; the instrument-mounted logger is noted as shown in rabbits (Yee et al., 2026).
+- `tables/supplementary_tables_S1-S4.pdf` has not been rebuilt for this change.
+
 ## 2026-12-03 (Gate 2 pass probabilities)
 
 - **`scripts/gate2_power.py` (new).** Reproduces the figures in the note to Supplementary Table 6 of the article: the analytic pass probabilities of the Gate 2 rule when success rates are known exactly (nine policies for a single coefficient of 0.7; 0.13 at ten policies and 0.8 from about 21 for four tasks), and a simulation that adds the noise of a finite number of rollouts per policy (0.39 at 21 policies and 0.8 from about 34 with ten rollouts on each side; lower when success rates lie close together). Requires NumPy; the seed is fixed.
