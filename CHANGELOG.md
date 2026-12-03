@@ -2,6 +2,12 @@
 
 Additions and corrections to the literature tables, the role map, and the schema, newest first.
 
+## 2026-12-03 (S2 and figures: intended roles, wording)
+
+- **S2, KineState-SWAM.** The role is marked as intended by the authors: the paper scores generated trajectories on held-out clips and executes no policy.
+- **Role map.** KineState-SWAM carries the same mark; a blank cell means that no system was found.
+- **Figure of the schema.** Panel titles name the channels, the settings and the loop. Tier 1 reads "reset; different actions from one state". The note "at least 2 platforms (dVRK, Raven II)" is removed: it was explained nowhere. Gate 2 reads "fixed in advance".
+
 ## 2026-12-03 (S4 and schema 0.12: force, energy, synchronization)
 
 - **Force and contact.** Every force-torque stream states its sensor location (under the specimen, instrument tip, shaft or wrist, trocar, handle) and the point to which the wrench is reduced; streams from different locations are different quantities. Jaw grip force is added as a feature of the channel (`observation.meta.grip_force`). The per-frame peak is defined as the wrench at the sample of largest force magnitude.
