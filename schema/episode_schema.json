@@ -1,8 +1,7 @@
 {
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Simulation-grade surgical episode schema (Supplementary File S1)",
-  "description": "Machine-readable version of the episode schema of 'World models as training simulators for surgical robots' (Supplementary Table 4). Extends a state-action-transition-outcome episode with the Open-H-Embodiment action convention (Open-H-Embodiment Consortium et al., 2026). Field names follow the Open-H data contribution guide as read on 2026-11-25 (LeRobot dataset v3.0): `action`, `observation.state` and `observation.images.<view>` are the guide's core features, healthcare-specific channels use `observation.meta.<name>`, and `failure` / `recovery` are episode keys. `in_guide` is true where the guide defines the key and false where the key is added by this schema. Per-frame features are stored at the dataset frame rate (LeRobot keeps one fps per dataset, in meta/info.json; `timestamp` = frame_index / fps); streams that need a higher rate are also stored at native rate in a sidecar file. Every channel may be absent, in which case `missing_reason` is REQUIRED. Tier codes: 1 = instrumented resettable phantom, 2 = ex vivo tissue with ground truth, 3 = in vivo animal, 4 = clinical recording at scale (robotic teleoperation and laparoscopy with instrument-mounted loggers). `measurable_at` lists tiers at which the channel can be measured directly; `proxy_at` lists tiers at which only a partial or proxy measurement exists. Every value carries a `value_source` (see `value_source`), so that measured, sensor-estimated and video-inferred labels are never mixed silently.",
-  "version": "0.11 (2026-12-03)",
+  "description": "Machine-readable version of the episode schema of 'World models as training simulators for surgical robots' (Supplementary Table 4). Extends a state-action-transition-outcome episode with the Open-H-Embodiment action convention (Open-H-Embodiment Consortium et al., 2026). Field names follow the Open-H data contribution guide as read on 2026-11-25 (LeRobot dataset v3.0): `action`, `observation.state` and `observation.images.<view>` are the guide's core features, healthcare-specific channels use `observation.meta.<name>`, and `failure` / `recovery` are episode keys. `in_guide` is true where the guide defines the key and false where the key is added by this schema. Per-frame features are stored at the dataset frame rate (LeRobot keeps one fps per dataset, in meta/info.json; `timestamp` = frame_index / fps); streams that need a higher rate are also stored at native rate in a sidecar file. Every channel may be absent, in which case `missing_reason` is REQUIRED. Tier codes: 1 = instrumented resettable phantom, 2 = ex vivo tissue with ground truth, 3 = in vivo animal, 4 = clinical recording at scale (robotic teleoperation and laparoscopy with instrument-mounted loggers). `measurable_at` lists tiers at which the channel can be measured directly; `proxy_at` lists tiers at which only a partial or proxy measurement exists. Both lists refer to the items of a channel that exist at that tier (a phantom has no histology and no clinical outcome). The file is a description for readers and converters and carries no validation keywords. Every value carries a `value_source` (see `value_source`), so that measured, sensor-estimated and video-inferred labels are never mixed silently.",
+  "version": "0.12 (2026-12-03)",
   "missingness": {
     "convention": "Each channel object carries `present` (bool); when false, `missing_reason` is one of the enumerated values and all value fields are omitted (never zero-filled).",
     "missing_reason_enum": [
@@ -28,7 +27,8 @@
       "video_inferred": "inferred from the recorded video by a learned or geometric method (pose estimation, inverse-dynamics labels, point tracking, reconstruction); never used as the reference for a world model trained on the same video",
       "simulated": "produced by a simulator or a world model"
     },
-    "prior_work": "video-inferred kinematics (SurgiPose, Chen et al., 2025; SurgVIL, Chen et al., 2026); video-inferred tissue motion (SurgTAP-3D, Guo et al., 2026); metric depth reference (DRENDS, Loza-Galindo et al., 2026)"
+    "prior_work": "video-inferred kinematics (SurgiPose, Chen et al., 2025; SurgVIL, Chen et al., 2026); video-inferred tissue motion (SurgTAP-3D, Guo et al., 2026); metric depth reference (DRENDS, Loza-Galindo et al., 2026)",
+    "depth": "Depth computed from the endoscope's stereo pair is video_inferred; time-of-flight and structured-light depth are measured."
   },
   "requirements": {
     "convention": "Each channel carries `serves_function`, the function of a training simulator (R1-R5) for which the channel is training data ('all' for provenance), and `used_by_gate`, the gates of verification (R6) that use the channel as a held-out measurement (1 measured physics, 2 policy-ranking fidelity, 3 action causality). The assignment is the authors'.",
@@ -45,7 +45,7 @@
     {
       "channel": "context",
       "field": "context.* (columns of meta/episodes); observation.meta.tool",
-      "content": "organ, pathology, inflammation grade, instrument type, energy device and settings, platform and software version",
+      "content": "organ, pathology, inflammation grade, instrument type, energy device and settings, platform and software version; for Tier 1-2 specimens, preparation (time since excision, temperature, storage, perfusion), fixation and boundary conditions, and whether the specimen was preconditioned",
       "serves_function": "R4",
       "used_by_gate": [],
       "in_open_h": "partial",
@@ -198,8 +198,24 @@
     },
     {
       "channel": "force_contact",
-      "field": "observation.meta.force_torque; observation.meta.force_torque_peak; observation.meta.force_impulse; observation.meta.contact",
-      "content": "6-axis tip or trocar force/torque; contact events with instrument and tissue identity; stored as a separately time-stamped high-rate stream with a per-frame window, peak and impulse (not resampled to the video frame rate); a bench sensor under the specimen is the reference (value_source measured), and sensors in the instrument or its handle, calibrated against it, carry force to settings without a bench sensor (value_source sensor_estimated)",
+      "field": "observation.meta.force_torque; observation.meta.force_torque_peak; observation.meta.force_impulse; observation.meta.grip_force; observation.meta.contact",
+      "content": "6-axis force/torque at a stated sensor location (see `sensor_location`); jaw grip force per instrument as a separate feature; contact events with instrument and tissue identity; stored as a separately time-stamped high-rate stream with a per-frame window, peak and impulse (not resampled to the video frame rate); a bench sensor under the specimen is the reference (value_source measured), and sensors in the instrument or its handle, calibrated against it, carry force to settings without a bench sensor (value_source sensor_estimated)",
+      "sensor_location": {
+        "required": true,
+        "enum": [
+          "under_specimen",
+          "instrument_tip",
+          "instrument_shaft_or_wrist",
+          "trocar",
+          "handle"
+        ],
+        "note": "Each force/torque stream states where its sensor sits and the point and frame to which the wrench is reduced; streams from different locations are different quantities and are stored as separate features. A sensor under the specimen gives the net load on the specimen, which cannot be divided between two instruments and is close to zero when two instruments pull against each other. A sensor proximal to the tip also carries the weight and inertia of the instrument and the friction at the trocar."
+      },
+      "peak_definition": "`force_torque_peak` is the wrench at the sample of largest force magnitude within the frame window; it is not the per-axis maxima, which belong to different instants.",
+      "grip_force": {
+        "field": "observation.meta.grip_force",
+        "note": "jaw clamping force, measured by an instrumented jaw (value_source measured) or estimated from motor current (value_source sensor_estimated). The da Vinci 5 force telemetry does not include it (Kneuertz et al., 2025)."
+      },
       "serves_function": "R2",
       "used_by_gate": [
         1
@@ -221,10 +237,11 @@
         "observation.meta.force_torque": true,
         "observation.meta.force_torque_peak": false,
         "observation.meta.force_impulse": false,
+        "observation.meta.grip_force": false,
         "observation.meta.contact": false
       },
-      "dtype_shape": "float32 (6,) fx, fy, fz, tx, ty, tz (guide convention); peak (6,) and impulse (3,) over the frame window; contact events",
-      "units": "N and N m; impulse in N s; sensor identity and frame in the feature's info block",
+      "dtype_shape": "float32 (6,) fx, fy, fz, tx, ty, tz (guide convention); peak (6,) and impulse (3,) over the frame window; grip force float32 (1,) per instrument; contact events",
+      "units": "N and N m; impulse in N s; grip force in N; sensor identity, location, reduction point and frame in the feature's info block; anti-aliasing filter and sensor bandwidth in the README",
       "min_rate_hz": 100,
       "recommended_rate_hz": 1000,
       "sync_tolerance_ms": 5,
@@ -237,18 +254,18 @@
     {
       "channel": "energy_telemetry",
       "field": "observation.meta.energy",
-      "content": "mode, power setting, activation intervals, generator log; Tier 1 hydrogel is a thermal proxy; Tier 4 generator logs only if exported and synchronized (e.g. ISO/IEEE 11073 SDC)",
+      "content": "mode, power setting, activation intervals, generator log: the input side of energy delivery, which a bench generator logs on a phantom as on tissue (the thermal response is recorded under `outcome`); Tier 4 generator logs only if exported and synchronized (e.g. ISO/IEEE 11073 SDC)",
       "serves_function": "R2",
       "used_by_gate": [
         1
       ],
       "in_open_h": "no",
       "measurable_at": [
+        1,
         2,
         3
       ],
       "proxy_at": [
-        1,
         4
       ],
       "prior_work": "electrosurgery-compatible hydrogel phantom (Kilmer et al., 2025)",
@@ -279,7 +296,7 @@
         3,
         4
       ],
-      "prior_work": "GAUGE-style measurement tasks (Wang et al., 2026); phantom validation vs ex vivo (Schüßler et al., 2024); video-inferred 3D point tracks (SurgTAP-3D, Guo et al., 2026); physics-aware reconstruction (EndoGSim, Liu et al., 2026)",
+      "prior_work": "GAUGE-style measurement tasks (Wang et al., 2026); video-inferred 3D point tracks (SurgTAP-3D, Guo et al., 2026); physics-aware reconstruction (EndoGSim, Liu et al., 2026)",
       "level": "frame",
       "in_guide": {
         "observation.meta.tissue.surface": false,
@@ -358,7 +375,7 @@
     {
       "channel": "outcome",
       "field": "outcome.* (columns of meta/episodes)",
-      "content": "task success, tissue damage (thermography, histology), thermal spread, linked clinical outcome; clinical linkage performed inside the institution by an honest broker holding the re-identification key",
+      "content": "task success, tissue damage (thermography, histology), thermal spread, linked clinical outcome; clinical linkage performed inside the institution by an honest broker holding the re-identification key; on a Tier 1 hydrogel, damage and thermal spread are measured on a proxy material",
       "serves_function": "R5",
       "used_by_gate": [
         2
@@ -480,7 +497,8 @@
     "Keys with in_guide=false have not been submitted to or agreed with the Open-H maintainers.",
     "Rates and tolerances have not been tested in a Tier 1 pilot.",
     "No converter from existing recordings and no validator (schema check and missingness audit) accompany the schema.",
-    "Gate 1 accepts measured values only, so a validator would have to check value_source."
+    "Gate 1 accepts measured values only, so a validator would have to check value_source.",
+    "The error metric of each Gate 1 quantity and the definitions of incision geometry and thermal spread are left to the benchmark that registers them."
   ],
   "license": "CC-BY-4.0",
   "never_exported": [
@@ -509,5 +527,5 @@
     },
     "rates_and_tolerances": "set by this review's authors; not tested in a Tier 1 pilot and not agreed with the guide's maintainers"
   },
-  "sync_tolerance_note": "Tolerances are the largest acceptable offset from the video frame timestamp after synchronization. 10 ms is the multi-modal synchronization latency that the SurgSync recorder reports for a dVRK; the tissue tolerance is half a frame period at 30 Hz and the annotation tolerance one frame period."
+  "sync_tolerance_note": "Tolerances are the largest acceptable offset from the video frame timestamp after synchronization. 10 ms is the matching tolerance to which the online recorder of SurgSync was set on a dVRK; its measured latency against the left endoscope image was 6.36 ± 4.72 ms online and 1.35 ± 0.81 ms offline (Zhou et al., 2026). These figures describe the alignment of time stamps, which for the endoscope are taken on arrival at the host, and not the simultaneity of the physical events; the README states what each time stamp marks. The tissue tolerance is half a frame period at 30 Hz and the annotation tolerance one frame period."
 }

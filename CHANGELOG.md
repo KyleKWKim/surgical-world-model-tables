@@ -2,6 +2,17 @@
 
 Additions and corrections to the literature tables, the role map, and the schema, newest first.
 
+## 2026-12-03 (S4 and schema 0.12: force, energy, synchronization)
+
+- **Force and contact.** Every force-torque stream states its sensor location (under the specimen, instrument tip, shaft or wrist, trocar, handle) and the point to which the wrench is reduced; streams from different locations are different quantities. Jaw grip force is added as a feature of the channel (`observation.meta.grip_force`). The per-frame peak is defined as the wrench at the sample of largest force magnitude.
+- **Energy telemetry.** The channel is the generator log, which is measured at Tier 1 as on tissue; the Tier 1 mark goes from proxy to measurable, and the thermal response of a hydrogel is described under Outcome as a measurement on a proxy material. The figure of the schema (`figures/simulation_grade_data.pdf`) is updated.
+- **Context.** Specimen preparation, fixation and preconditioning are added for Tier 1-2 specimens.
+- **Synchronization note.** The 10 ms figure was described as the latency reported by SurgSync. It is the matching tolerance to which that online recorder was set; the measured latency was 6.36 ± 4.72 ms online and 1.35 ± 0.81 ms offline, and endoscope frames are stamped on arrival at the host (arXiv 2603.06919, HTML version).
+- **Tissue state, prior work.** The phantom of Schüßler et al. is removed from this row: it has a force-displacement model and no measured deformation field.
+- **Value source.** Stereo depth from the endoscope is video-inferred; time-of-flight and structured-light depth are measured.
+- **File.** The `$schema` declaration is removed: the file describes the channels and has no validation keywords. Tier marks refer to the items of a channel that exist at that tier.
+- `tables/supplementary_tables_S1-S4.pdf` has not been rebuilt for this change.
+
 ## 2026-12-03 (S1, rating of R5 in physics simulators)
 
 - **Rating criteria, R5.** The highest level read "signals computed by the system", although in a physics engine it has been assigned by rule wherever the engine represents tissue. The criterion now says so: the signals are available from the system, computable from privileged state in a physics engine that represents tissue, whether or not a published task uses them.
