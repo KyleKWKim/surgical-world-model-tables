@@ -1,7 +1,7 @@
 {
   "title": "Simulation-grade surgical episode schema (Supplementary File S1)",
   "description": "Machine-readable version of the episode schema of 'World models as training simulators for surgical robots' (Supplementary Table 4). Extends a state-action-transition-outcome episode with the Open-H-Embodiment action convention (Open-H-Embodiment Consortium et al., 2026). Field names follow the Open-H data contribution guide as read on 2026-11-25 (LeRobot dataset v3.0): `action`, `observation.state` and `observation.images.<view>` are the guide's core features, healthcare-specific channels use `observation.meta.<name>`, and `failure` / `recovery` are episode keys. `in_guide` is true where the guide defines the key and false where the key is added by this schema. Per-frame features are stored at the dataset frame rate (LeRobot keeps one fps per dataset, in meta/info.json; `timestamp` = frame_index / fps); streams that need a higher rate are also stored at native rate in a sidecar file. Every channel may be absent, in which case `missing_reason` is REQUIRED. Tier codes: 1 = instrumented resettable phantom, 2 = ex vivo tissue with ground truth, 3 = in vivo animal, 4 = clinical recording at scale (robotic teleoperation and laparoscopy with instrument-mounted loggers). `measurable_at` lists tiers at which the channel can be measured directly; `proxy_at` lists tiers at which only a partial or proxy measurement exists. Both lists refer to the items of a channel that exist at that tier (a phantom has no histology and no clinical outcome). The file is a description for readers and converters and carries no validation keywords. Every value carries a `value_source` (see `value_source`), so that measured, sensor-estimated and video-inferred labels are never mixed silently.",
-  "version": "0.12 (2026-12-03)",
+  "version": "0.13 (2026-12-04)",
   "missingness": {
     "convention": "Each channel object carries `present` (bool); when false, `missing_reason` is one of the enumerated values and all value fields are omitted (never zero-filled).",
     "missing_reason_enum": [
@@ -226,11 +226,11 @@
         2
       ],
       "proxy_at": [
-        3
-      ],
-      "not_obtainable_at": [
+        3,
         4
       ],
+      "not_obtainable_at": [],
+      "tier4_note": "At Tier 4, three-axis tip force is measured on one clinical system with force-feedback instruments and is held by the vendor (Kneuertz et al., 2025). The tier lists record what can be measured at a tier; a contributor without access to the telemetry records `present: false` with `missing_reason: withheld_vendor`.",
       "prior_work": "phantom force-displacement model from retraction demonstrations (Schüßler et al., 2024); da Vinci 5 force feedback telemetry, three-axis tip force without grip force (Kneuertz et al., 2025); six-axis hand force/torque on porcine tissue, not yet validated against a reference (HumynexSurg-1, Huang et al., 2026)",
       "level": "frame",
       "in_guide": {

@@ -2,6 +2,10 @@
 
 Additions and corrections to the literature tables, the role map, and the schema, newest first.
 
+## 2026-12-04 (S4 and schema 0.13: force at Tier 4)
+
+- **Force at Tier 4.** The tier columns record what can be measured at a tier. Force at Tier 4 was marked as not obtainable because the telemetry is held by the vendor, while commanded action, which is equally held by the vendor, was marked as measurable. Force at Tier 4 is now partial: three-axis tip force on one clinical system with force-feedback instruments, held by the vendor. A contributor without access still records an explicit missing value with the reason `withheld_vendor`. The figure of the schema is updated.
+
 ## 2026-12-03 (S2 and figures: intended roles, wording)
 
 - **S2, KineState-SWAM.** The role is marked as intended by the authors: the paper scores generated trajectories on held-out clips and executes no policy.
