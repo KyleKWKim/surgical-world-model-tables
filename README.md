@@ -22,11 +22,12 @@ The episode schema, acquisition tiers, and hardware-in-the-loop cycle are drawn 
 
 | Path | Content |
 |---|---|
-| `tables/supplementary_tables_S1-S4.pdf` | Supplementary Tables S1–S4 as submitted: physics-based surgical simulators (S1, with the rating criteria for requirements R1–R6), surgical world models on the role map (S2), public surgical datasets and the channels a training simulator requires (S3), and the episode schema by acquisition tier (S4) |
+| `tables/supplementary_tables_S1-S4.pdf` | Supplementary Tables S1–S4 as submitted: physics-based surgical simulators (S1), surgical world models on the role map (S2), public surgical datasets and the channels a training simulator requires (S3), and the episode schema by acquisition tier (S4) |
 | `tables/*.tex` | LaTeX sources of the four tables |
 | `figures/role_map.pdf`, `.png` | Role map of world models in robot learning (Figure 2 of the article) |
 | `figures/data_behind_surgical_world_models.pdf`, `.png` | The data behind surgical world models (Figure 3 of the article) |
 | `figures/simulation_grade_data.pdf` | Episode schema, acquisition tiers, and the hardware-in-the-loop cycle (Figure 4 of the article) |
+| `tables/requirement_items.csv`, `tables/requirement_items.md` | What the sources of every row of S1 and S2 report under requirements R1–R6, item by item, with the page of the source (Supplementary File S2); definitions and recording rules in the `.md` file |
 | `schema/episode_schema.json` | The simulation-grade episode schema (Supplementary File S1): field names, data types, units, minimum rates, synchronization tolerances, and the value source of each feature |
 | `governance/table_S5_governance_checklist.md` | Supplementary Table S5: governance checklist |
 | `CHANGELOG.md` | Additions and corrections after the cut-off date, with their dates |

@@ -2,6 +2,12 @@
 
 Additions and corrections to the literature tables, the role map, and the schema, newest first.
 
+## v2, 2026-12-04 (requirement items in place of ratings)
+
+- **Requirement items (Supplementary File S2).** The three-level ratings of R1–R6 (met, partially met, not met) are replaced by 19 items that can each be checked against a source, recorded for every row of S1 and S2 with the page of the version read (`tables/requirement_items.csv`; definitions and recording rules in `tables/requirement_items.md`). All 55 sources were downloaded and searched again for this purpose.
+- **S1, S2.** The R1–R6 columns and the rating criteria are removed; the notes point to Supplementary File S2. The freed width goes to the text columns.
+- **Corrections found on re-reading.** dVRL: its policies were run on the dVRK (reach and pick; suction and debris removal in a recreated scene); the sim-to-real cell said none. SurRoL: four tasks were run on the real dVRK, NeedlePick 43 of 50 with physical grasping; the cell said QD. GSViT: the source reports run time and phase recognition and no comparison of predicted frames with real video; the evaluation cell said next-frame prediction with grade OL, now --. SurgVeo: rated by surgeons, with no quantitative comparison with real video. With these, 18 rows of S2 (not 20) compare generated images with real endoscopic video on a reported measure.
+
 ## 2026-12-04, evening (schema 0.14, figures)
 
 - **Schema 0.14.** Tier 4 prior work lists the Operating Room Black Box (Jung et al., 2020) and robot system data linked to outcomes in prostatectomy (Hung et al., 2018), as S4 does; the outcome channel names Hung et al. beside the Surgical Data Factory. The version gives the month, as the article does.
