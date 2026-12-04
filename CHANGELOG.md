@@ -2,6 +2,16 @@
 
 Additions and corrections to the literature tables, the role map, and the schema, newest first.
 
+## 2026-12-04 (S2 status and counting rule, S3 action channels, S4 Tier 3 conditions)
+
+- **S2, MedSora.** The status goes from preprint to published: IEEE Trans. Multimedia 28, 11842-11854 (2026), as in the reference list.
+- **S2, Shin et al.** The row gives the year (2019) like the other rows.
+- **S2, counting rule.** The caption states that counts quoted in the article are over the rows of the table (30 rows): a row that groups several systems counts once, and as a preprint only if every system in it is one.
+- **S3, note a.** Action channels of the surgical folders outside the single-platform clinical sets, from the feature names of the release (`scripts/audit_open_h_actions.py`, revision e29dda7, read on 4 December 2026): 68 folders on physical robots (113 h), one with hand-held instruments (0.4 h), and nine in simulation (76 h). In the 68, the action is named as a set-point in 22 folders (63 h), is a relative command in eight (7 h), is a pose or joint position of unnamed type in 26 (39 h), and is absent or a clip-level label in twelve (4 h). Every robot folder with a named action also holds the state reported by the robot; none holds an instrument pose measured independently of the robot. The hand-held folder (Semaphor, suturing on ex vivo tissue) gives the poses of two instruments, which its card describes as tracked without stating the method. The earlier statement that no surgical-manipulation folder holds a tracker-measured pose was made from feature names and is now limited to them. The realism tier of each folder was not assigned from the metadata.
+- **S4, Tier 3.** A note states the events that a perfused ex vivo organ cannot reproduce and the conditions on scripted deviations within one animal (few per animal, ordered from the least to the most disruptive, recorded with the haemodynamic state). The conditions are stated from general surgical practice and have not been tested in a study.
+- **Scripts.** `scripts/audit_open_h_actions.py` added. The compiled file under `scripts/__pycache__/` is removed and ignored.
+- `tables/supplementary_tables_S1-S4.pdf` has not been rebuilt for this change.
+
 ## 2026-12-04 (S4 and schema 0.13: force at Tier 4)
 
 - **Force at Tier 4.** The tier columns record what can be measured at a tier. Force at Tier 4 was marked as not obtainable because the telemetry is held by the vendor, while commanded action, which is equally held by the vendor, was marked as measurable. Force at Tier 4 is now partial: three-axis tip force on one clinical system with force-feedback instruments, held by the vendor. A contributor without access still records an explicit missing value with the reason `withheld_vendor`. The figure of the schema is updated.
