@@ -2,6 +2,12 @@
 
 Additions and corrections to the literature tables, the role map, and the schema, newest first.
 
+## 2026-12-04, evening (schema 0.14, figures)
+
+- **Schema 0.14.** Tier 4 prior work lists the Operating Room Black Box (Jung et al., 2020) and robot system data linked to outcomes in prostatectomy (Hung et al., 2018), as S4 does; the outcome channel names Hung et al. beside the Surgical Data Factory. The version gives the month, as the article does.
+- **S4.** The note says that Supplementary File S1 gives the same lists of prior work and that the figure of the schema (Figure 4b of the article) gives a selection of them. Panel letters in references to the article's figures are lower case.
+- **Figures.** Panel letters are lower case. Role map: Cosmos-H-Surgical and VIPER are marked as generators without action input. Data figure: the Cosmos bar is the raw web video before curation, the box compares Open-H with the action-paired corpora of general robotics, and the note on measured state is limited to robot instrument tips. Figure of the schema: Gates 2 and 3 sit between the world model and policy learning, and transfer between policy learning and hardware.
+
 ## 2026-12-04, afternoon (dates to months, rating columns, Tier 4 prior work)
 
 - **Dates.** The notes of S2 and S3 give the month of reading (December 2026) in place of the day, as the article does (author decision).
