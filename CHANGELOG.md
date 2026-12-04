@@ -2,6 +2,13 @@
 
 Additions and corrections to the literature tables, the role map, and the schema, newest first.
 
+## 2026-12-04, afternoon (dates to months, rating columns, Tier 4 prior work)
+
+- **Dates.** The notes of S2 and S3 give the month of reading (December 2026) in place of the day, as the article does (author decision).
+- **S1, S2.** The six rating columns are wider (0.35 and 0.30 cm to 0.50 and 0.45 cm); the width comes from the two long text columns. S2: "preliminary ablation" reads "preliminary comparison", as in the article.
+- **S4, Tier 4 prior work.** The Operating Room Black Box (Jung et al., Ann. Surg. 2020) and robot system data linked to outcomes in prostatectomy (Hung et al., J. Endourol. 2018) are listed beside the Surgical Data Factory; the outcome row names Hung et al. first.
+- `tables/supplementary_tables_S1-S4.pdf` has not been rebuilt for this change.
+
 ## 2026-12-04 (S2 status and counting rule, S3 action channels, S4 Tier 3 conditions)
 
 - **S2, MedSora.** The status goes from preprint to published: IEEE Trans. Multimedia 28, 11842-11854 (2026), as in the reference list.
